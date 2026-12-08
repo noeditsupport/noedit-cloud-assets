@@ -19,6 +19,18 @@ MAX_FONT_BYTES = 2_500_000
 MAX_TEMPLATE_JSON_BYTES = 32_768
 MAX_ANIMATION_ITEM_BYTES = 2_048
 MAX_STATIC_PREVIEW_BYTES = 15_360
+MAX_VFX_SHADER_BYTES = 16_384
+MAX_VFX_SHADER_LINES = 400
+MAX_VFX_PREVIEW_BYTES = 25_600
+VALID_VFX_PARAM_KEYS = {"intensity", "speed", "param3", "param4"}
+FORBIDDEN_GLSL_TOKENS = (
+    "#version", "#extension", "#pragma", "discard", "while(", "while (",
+    "do {", "do{", "dFdx", "dFdy", "fwidth", "texture2DLod", "texture2DGrad", "gl_FragDepth",
+)
+REQUIRED_GLSL_TOKENS = ("precision", "uTexSampler", "vTexCoords", "void main", "gl_FragColor")
+FOR_HEADER_RE = re.compile(r"\bfor\s*\(([^;]*);([^;]*);([^)]*)\)")
+LOOP_BOUND_RE = re.compile(r"[<>]=?\s*(\d+)")
+TEX2D_RE = re.compile(r"\btexture2D\s*\(")
 
 BUILTIN_FONT_IDS = {
     "DEFAULT", "DEFAULT_BOLD", "ROBOTO", "ROBOTO_BOLD", "POPPINS", "POPPINS_BOLD",
@@ -68,6 +80,39 @@ def is_valid_font_magic(path: pathlib.Path) -> bool:
 def is_valid_webp_magic(path: pathlib.Path) -> bool:
     data = path.read_bytes()[:12]
     return len(data) == 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+
+
+def validate_glsl_source(source: str, item_id: str) -> list[str]:
+    errs: list[str] = []
+    raw = source.encode("utf-8")
+    if not raw or len(raw) > MAX_VFX_SHADER_BYTES:
+        errs.append(f"[GATE-4] GLSL {item_id} size out of bounds ({len(raw)} bytes)")
+    if "\x00" in source:
+        errs.append(f"[GATE-2] GLSL {item_id} contains null bytes")
+    if len(source.splitlines()) > MAX_VFX_SHADER_LINES:
+        errs.append(f"[GATE-4] GLSL {item_id} exceeds {MAX_VFX_SHADER_LINES} lines")
+    stripped = re.sub(r"/\*[\s\S]*?\*/", " ", source)
+    stripped = re.sub(r"//.*", " ", stripped)
+    for req in REQUIRED_GLSL_TOKENS:
+        if req not in stripped:
+            errs.append(f"[GATE-5] GLSL {item_id} missing contract symbol '{req}'")
+    for tok in FORBIDDEN_GLSL_TOKENS:
+        if tok in stripped:
+            errs.append(f"[GATE-2] GLSL {item_id} contains forbidden token '{tok}'")
+    tex_calls = len(TEX2D_RE.findall(stripped))
+    if tex_calls > 24:
+        errs.append(f"[GATE-4] GLSL {item_id} exceeds 24 texture2D calls ({tex_calls})")
+    for_matches = list(FOR_HEADER_RE.finditer(stripped))
+    if len(for_matches) > 3:
+        errs.append(f"[GATE-4] GLSL {item_id} exceeds 3 for-loops ({len(for_matches)})")
+    for m in for_matches:
+        cond = m.group(2)
+        bm = LOOP_BOUND_RE.search(cond)
+        if not bm or int(bm.group(1)) > 32:
+            errs.append(f"[GATE-2] GLSL {item_id} unsafe for-loop condition '{cond}'")
+    if stripped.count("{") != stripped.count("}") or stripped.count("(") != stripped.count(")"):
+        errs.append(f"[GATE-5] GLSL {item_id} unbalanced braces/parens")
+    return errs
 
 
 def is_safe_rel_path(rel: str) -> bool:
@@ -161,6 +206,53 @@ def validate() -> int:
                 errors.append(f"[GATE-1] Duplicate ID '{item_id}' in {sec_name}")
             seen_ids.add(item_id)
 
+            if sec_name == "vfx":
+                if not str(item.get("titleEn", "")).strip() or not str(item.get("titleAr", "")).strip():
+                    errors.append(f"[GATE-7] Missing titleEn/titleAr for vfx {item_id}")
+                if not str(item.get("category", "")).strip():
+                    errors.append(f"[GATE-1] Missing category for vfx {item_id}")
+                shader_rel = str(item.get("shaderPath", ""))
+                if not is_safe_rel_path(shader_rel):
+                    errors.append(f"[GATE-1] Unsafe shaderPath for {item_id}")
+                else:
+                    shader_file = REPO_ROOT / shader_rel
+                    if not shader_file.exists():
+                        errors.append(f"[GATE-6] Missing shader file {shader_rel} for {item_id}")
+                    else:
+                        s_size = shader_file.stat().st_size
+                        s_hash = sha256_file(shader_file)
+                        if int(item.get("shaderSizeBytes", -1)) != s_size:
+                            errors.append(f"[GATE-6] shaderSizeBytes mismatch for {item_id}")
+                        if item.get("shaderSha256") != s_hash:
+                            errors.append(f"[GATE-6] shaderSha256 mismatch for {item_id}")
+                        errors.extend(validate_glsl_source(shader_file.read_text(encoding="utf-8"), item_id))
+                preview_rel = str(item.get("previewPath", ""))
+                if not is_safe_rel_path(preview_rel):
+                    errors.append(f"[GATE-8] Unsafe previewPath for {item_id}")
+                else:
+                    preview_file = REPO_ROOT / preview_rel
+                    if not preview_file.exists():
+                        errors.append(f"[GATE-8] Missing preview file {preview_rel} for {item_id}")
+                    else:
+                        pr_size = preview_file.stat().st_size
+                        if pr_size > MAX_VFX_PREVIEW_BYTES:
+                            errors.append(f"[GATE-4] VFX preview {preview_rel} exceeds {MAX_VFX_PREVIEW_BYTES} bytes ({pr_size})")
+                        if not is_valid_webp_magic(preview_file):
+                            errors.append(f"[GATE-3] VFX preview {preview_rel} is not valid WebP")
+                sliders = item.get("sliders", [])
+                if not isinstance(sliders, list) or not (1 <= len(sliders) <= 4):
+                    errors.append(f"[GATE-5] VFX {item_id} must declare 1..4 sliders")
+                else:
+                    for sl in sliders:
+                        pk = sl.get("paramKey")
+                        mn = float(sl.get("min", 0.0))
+                        mx = float(sl.get("max", 1.0))
+                        dv = float(sl.get("defaultValue", 0.5))
+                        if pk not in VALID_VFX_PARAM_KEYS:
+                            errors.append(f"[GATE-5] VFX {item_id} invalid slider paramKey '{pk}'")
+                        if not (mn < mx and mn <= dv <= mx):
+                            errors.append(f"[GATE-5] VFX {item_id} invalid slider range/default for '{pk}'")
+                continue
             if sec_name == "animations":
                 item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
                 if item_bytes > MAX_ANIMATION_ITEM_BYTES:

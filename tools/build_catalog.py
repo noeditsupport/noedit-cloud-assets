@@ -12,7 +12,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog.json"
 SECTIONS_DIR = REPO_ROOT / "sections"
-MANAGED_SECTIONS = ("fonts", "templates", "animations")
+MANAGED_SECTIONS = ("fonts", "templates", "animations", "vfx")
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -63,6 +63,14 @@ def build() -> int:
                 item["payloadSizeBytes"] = payload_file.stat().st_size
                 item["payloadSha256"] = sha256_file(payload_file)
 
+            shader_rel = item.get("shaderPath")
+            if shader_rel:
+                shader_file = REPO_ROOT / shader_rel
+                if not shader_file.exists():
+                    print(f"ERROR: Missing shader file: {shader_rel}", file=sys.stderr)
+                    return 1
+                item["shaderSizeBytes"] = shader_file.stat().st_size
+                item["shaderSha256"] = sha256_file(shader_file)
             preview_rel = item.get("previewPath")
             if preview_rel:
                 preview_file = REPO_ROOT / preview_rel
