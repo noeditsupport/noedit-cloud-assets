@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_creator_black_pill",
+  "category": "SOCIAL",
+  "titleEn": "Creator Pill",
+  "titleAr": "كبسولة صانع",
+  "previewWordEn": "CREATOR",
+  "previewWordAr": "صانع",
+  "fontFamily": "CLOUD_SPACE_GROTESK_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFF8FAFC",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FF111827",
+    "opacity": 92.0,
+    "cornerRadiusPercent": 100.0,
+    "paddingHorizontalUnits": 18.0,
+    "paddingVerticalUnits": 7.0,
+    "shape": "PILL"
+  },
+  "animationConfig": {
+    "inType": "horizontal_expand",
+    "inDurationMs": 450,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

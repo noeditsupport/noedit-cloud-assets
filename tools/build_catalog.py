@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """NoEdit Cloud Assets — Deterministic Catalog Compiler (Zero External Dependencies)."""
-
 from __future__ import annotations
 
 import datetime
@@ -13,7 +12,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog.json"
 SECTIONS_DIR = REPO_ROOT / "sections"
-MANAGED_SECTIONS = ("fonts", "templates")
+MANAGED_SECTIONS = ("fonts", "templates", "animations")
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -103,6 +102,7 @@ def build() -> int:
         current_ver = int(catalog.get("catalogVersion", 0))
         catalog["catalogVersion"] = max(today_base, current_ver + 1)
     catalog["generatedAtUtc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     write_json(CATALOG_PATH, catalog)
     print(f"OK: Built catalogVersion={catalog['catalogVersion']} ({len(new_sections)} sections).")
     return 0

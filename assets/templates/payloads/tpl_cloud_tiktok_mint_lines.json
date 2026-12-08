@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_tiktok_mint_lines",
+  "category": "SOCIAL",
+  "titleEn": "Mint Lines",
+  "titleAr": "أسطر نعناعي",
+  "previewWordEn": "MINT",
+  "previewWordAr": "نعناعي",
+  "fontFamily": "CLOUD_IBM_PLEX_ARABIC_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FF052E16",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FF34D399",
+    "opacity": 96.0,
+    "cornerRadiusPercent": 42.0,
+    "paddingHorizontalUnits": 13.0,
+    "paddingVerticalUnits": 6.0,
+    "shape": "PER_LINE_ROUNDED"
+  },
+  "animationConfig": {
+    "inType": "spring_pop",
+    "inDurationMs": 450,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

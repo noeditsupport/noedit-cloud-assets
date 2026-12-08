@@ -1,0 +1,67 @@
+{
+  "id": "tpl_cloud_cyber_arabic_violet",
+  "category": "NEON",
+  "titleEn": "Cyber Violet",
+  "titleAr": "سايبر بنفسجي",
+  "previewWordEn": "CYBER",
+  "previewWordAr": "سايبر",
+  "fontFamily": "CLOUD_IBM_PLEX_ARABIC_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFF5F3FF",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FFA855F7",
+      "widthUnits": 2.2,
+      "opacity": 100.0
+    },
+    {
+      "colorHex": "#FF2E1065",
+      "widthUnits": 1.6,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FFC084FC",
+    "glowRadius": 20.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "glitch",
+    "inDurationMs": 500,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "neon_flicker",
+    "loopDurationMs": 1700
+  }
+}

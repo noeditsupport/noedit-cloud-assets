@@ -1,0 +1,495 @@
+{
+  "section": "animations",
+  "version": 1,
+  "items": [
+    {
+      "id": "in_spring_pop",
+      "type": "spring_pop",
+      "role": "IN",
+      "titleEn": "Spring Pop",
+      "titleAr": "انبثاق زنبركي",
+      "defaultDurationMs": 550,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "SPRING_DAMPED",
+        "springDamping": 6.0,
+        "springFrequency": 2.0,
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 3.0,
+        "scaleFrom": 0.25,
+        "scaleTo": 1.0,
+        "squashAmount": 0.12
+      }
+    },
+    {
+      "id": "in_blur_slide_up",
+      "type": "blur_slide_up",
+      "role": "IN",
+      "titleEn": "Blur Slide",
+      "titleAr": "انزلاق ضبابي",
+      "defaultDurationMs": 550,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 1.4,
+        "transYFrom": 0.22,
+        "transYTo": 0.0,
+        "blurFrom": 0.85,
+        "blurTo": 0.0
+      }
+    },
+    {
+      "id": "in_horizontal_expand",
+      "type": "horizontal_expand",
+      "role": "IN",
+      "titleEn": "Expand X",
+      "titleAr": "تمدد أفقي",
+      "defaultDurationMs": 480,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_BACK",
+        "overshoot": 1.3,
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 2.2,
+        "scaleXFrom": 0.15,
+        "scaleXTo": 1.0,
+        "scaleYFrom": 0.85,
+        "scaleYTo": 1.0
+      }
+    },
+    {
+      "id": "in_elastic_drop",
+      "type": "elastic_drop",
+      "role": "IN",
+      "titleEn": "Elastic Drop",
+      "titleAr": "سقوط مرن",
+      "defaultDurationMs": 580,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "BOUNCE",
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 3.0,
+        "transYFrom": -0.38,
+        "transYTo": 0.0,
+        "squashAmount": 0.1
+      }
+    },
+    {
+      "id": "in_spin_zoom",
+      "type": "spin_zoom",
+      "role": "IN",
+      "titleEn": "Spin Zoom",
+      "titleAr": "تكبير دوار",
+      "defaultDurationMs": 520,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_BACK",
+        "overshoot": 1.4,
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 2.0,
+        "scaleFrom": 0.1,
+        "scaleTo": 1.0,
+        "rotationFrom": -90.0,
+        "rotationTo": 0.0
+      }
+    },
+    {
+      "id": "in_curtain_reveal",
+      "type": "curtain_reveal",
+      "role": "IN",
+      "titleEn": "Curtain",
+      "titleAr": "كشف ستائري",
+      "defaultDurationMs": 600,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 2.5,
+        "wipeEnabled": true,
+        "transXFrom": -0.06,
+        "transXTo": 0.0
+      }
+    },
+    {
+      "id": "in_flash_in",
+      "type": "flash_in",
+      "role": "IN",
+      "titleEn": "Flash In",
+      "titleAr": "ومضة ضوء",
+      "defaultDurationMs": 450,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 1.2,
+        "flashOscAmp": 0.45,
+        "scaleFrom": 1.08,
+        "scaleTo": 1.0,
+        "blurFrom": 0.35,
+        "blurTo": 0.0
+      }
+    },
+    {
+      "id": "in_rising_wave",
+      "type": "rising_wave",
+      "role": "IN",
+      "titleEn": "Rising Wave",
+      "titleAr": "موجة صاعدة",
+      "defaultDurationMs": 620,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 2.2,
+        "transYFrom": 0.14,
+        "transYTo": 0.0,
+        "waveAmplitude": 0.24,
+        "waveCycles": 1.0
+      }
+    },
+    {
+      "id": "in_rapid_type",
+      "type": "rapid_type",
+      "role": "IN",
+      "titleEn": "Rapid Type",
+      "titleAr": "كتابة سريعة",
+      "defaultDurationMs": 500,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 1.0,
+        "revealEnabled": true,
+        "transXFrom": 0.02,
+        "transXTo": 0.0
+      }
+    },
+    {
+      "id": "in_slash_slide",
+      "type": "slash_slide",
+      "role": "IN",
+      "titleEn": "Slash Slide",
+      "titleAr": "انزلاق خاطف",
+      "defaultDurationMs": 420,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_BACK",
+        "overshoot": 1.1,
+        "opacityFrom": 0.0,
+        "opacityTo": 1.0,
+        "opacityRampMult": 2.5,
+        "transXFrom": -0.45,
+        "transXTo": 0.0,
+        "rotationFrom": -6.0,
+        "rotationTo": 0.0,
+        "blurFrom": 0.45,
+        "blurTo": 0.0
+      }
+    },
+    {
+      "id": "out_blur_fade_out",
+      "type": "blur_fade_out",
+      "role": "OUT",
+      "titleEn": "Blur Out",
+      "titleAr": "تلاشي ضبابي",
+      "defaultDurationMs": 500,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "scaleFrom": 1.0,
+        "scaleTo": 1.12,
+        "blurFrom": 0.0,
+        "blurTo": 0.9
+      }
+    },
+    {
+      "id": "out_spring_shrink",
+      "type": "spring_shrink",
+      "role": "OUT",
+      "titleEn": "Spring Out",
+      "titleAr": "انكماش زنبركي",
+      "defaultDurationMs": 480,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_BACK",
+        "overshoot": 1.4,
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "scaleFrom": 1.0,
+        "scaleTo": 0.05,
+        "squashAmount": 0.12
+      }
+    },
+    {
+      "id": "out_blur_slide_down",
+      "type": "blur_slide_down",
+      "role": "OUT",
+      "titleEn": "Blur Down",
+      "titleAr": "هبوط ضبابي",
+      "defaultDurationMs": 500,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "transYFrom": 0.0,
+        "transYTo": 0.24,
+        "blurFrom": 0.0,
+        "blurTo": 0.75
+      }
+    },
+    {
+      "id": "out_horizontal_collapse",
+      "type": "horizontal_collapse",
+      "role": "OUT",
+      "titleEn": "Collapse X",
+      "titleAr": "طي أفقي",
+      "defaultDurationMs": 440,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "scaleXFrom": 1.0,
+        "scaleXTo": 0.02,
+        "scaleYFrom": 1.0,
+        "scaleYTo": 0.85
+      }
+    },
+    {
+      "id": "out_spin_vanish",
+      "type": "spin_vanish",
+      "role": "OUT",
+      "titleEn": "Spin Out",
+      "titleAr": "دوران متلاشي",
+      "defaultDurationMs": 500,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "scaleFrom": 1.0,
+        "scaleTo": 0.05,
+        "rotationFrom": 0.0,
+        "rotationTo": 110.0
+      }
+    },
+    {
+      "id": "out_curtain_close",
+      "type": "curtain_close",
+      "role": "OUT",
+      "titleEn": "Curtain Out",
+      "titleAr": "إغلاق ستائري",
+      "defaultDurationMs": 520,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.6,
+        "wipeEnabled": true,
+        "transXFrom": 0.0,
+        "transXTo": 0.05
+      }
+    },
+    {
+      "id": "out_slash_exit",
+      "type": "slash_exit",
+      "role": "OUT",
+      "titleEn": "Slash Out",
+      "titleAr": "خروج خاطف",
+      "defaultDurationMs": 400,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "EASE_OUT_CUBIC",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "transXFrom": 0.0,
+        "transXTo": 0.45,
+        "rotationFrom": 0.0,
+        "rotationTo": 6.0,
+        "blurFrom": 0.0,
+        "blurTo": 0.5
+      }
+    },
+    {
+      "id": "out_glitch_dissolve",
+      "type": "glitch_dissolve",
+      "role": "OUT",
+      "titleEn": "Glitch Out",
+      "titleAr": "تفكك رقمي",
+      "defaultDurationMs": 480,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "LINEAR",
+        "opacityFrom": 1.0,
+        "opacityTo": 0.0,
+        "glitchFrom": 0.0,
+        "glitchTo": 1.0
+      }
+    },
+    {
+      "id": "loop_breathing",
+      "type": "breathing",
+      "role": "LOOP",
+      "titleEn": "Breathing",
+      "titleAr": "تنفس بطيء",
+      "defaultDurationMs": 2400,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 0.88,
+        "opacityOscAmp": 0.12,
+        "scaleFrom": 1.0,
+        "scaleOscAmp": 0.065
+      }
+    },
+    {
+      "id": "loop_glow_pulse",
+      "type": "glow_pulse",
+      "role": "LOOP",
+      "titleEn": "Glow Pulse",
+      "titleAr": "نبض مضيء",
+      "defaultDurationMs": 1800,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 0.86,
+        "opacityOscAmp": 0.14,
+        "scaleFrom": 1.02,
+        "scaleOscAmp": 0.02,
+        "blurFrom": 0.0,
+        "blurOscAmp": 0.14
+      }
+    },
+    {
+      "id": "loop_handheld_drift",
+      "type": "handheld_drift",
+      "role": "LOOP",
+      "titleEn": "Handheld",
+      "titleAr": "اهتزاز سينمائي",
+      "defaultDurationMs": 2200,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 1.0,
+        "transXOscAmp": 0.014,
+        "transYOscAmp": 0.012,
+        "transYOscFreq": 2.0,
+        "rotationOscAmp": 1.6,
+        "rotationOscPhase": 0.7
+      }
+    },
+    {
+      "id": "loop_rhythmic_tilt",
+      "type": "rhythmic_tilt",
+      "role": "LOOP",
+      "titleEn": "Tilt Beat",
+      "titleAr": "ميلان إيقاعي",
+      "defaultDurationMs": 1400,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 1.0,
+        "rotationOscAmp": 6.5,
+        "scaleFrom": 1.0,
+        "scaleAbsOscAmp": 0.05
+      }
+    },
+    {
+      "id": "loop_signal_blink",
+      "type": "signal_blink",
+      "role": "LOOP",
+      "titleEn": "Signal Blink",
+      "titleAr": "وميض إشارة",
+      "defaultDurationMs": 1500,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": true,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 1.0,
+        "blinkSlots": [
+          4,
+          5,
+          13
+        ],
+        "blinkTotalSlots": 20,
+        "blinkAlpha": 0.38,
+        "blinkGlitch": 0.35
+      }
+    },
+    {
+      "id": "loop_gentle_ripple",
+      "type": "gentle_ripple",
+      "role": "LOOP",
+      "titleEn": "Gentle Ripple",
+      "titleAr": "تموج لطيف",
+      "defaultDurationMs": 2000,
+      "minEngineVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "spec": {
+        "curve": "SINE_WAVE",
+        "opacityFrom": 1.0,
+        "waveAmplitude": 0.11,
+        "waveCycles": 1.0,
+        "transYOscAmp": 0.015
+      }
+    }
+  ]
+}

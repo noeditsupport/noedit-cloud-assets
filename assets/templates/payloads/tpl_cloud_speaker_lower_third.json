@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_speaker_lower_third",
+  "category": "BADGES",
+  "titleEn": "Speaker Tag",
+  "titleAr": "تعريف متحدث",
+  "previewWordEn": "SPEAKER",
+  "previewWordAr": "المتحدث",
+  "fontFamily": "CLOUD_IBM_PLEX_ARABIC_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFF9FAFB",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FF18181B",
+    "opacity": 90.0,
+    "cornerRadiusPercent": 18.0,
+    "paddingHorizontalUnits": 20.0,
+    "paddingVerticalUnits": 8.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "horizontal_expand",
+    "inDurationMs": 450,
+    "outType": "horizontal_collapse",
+    "outDurationMs": 400,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

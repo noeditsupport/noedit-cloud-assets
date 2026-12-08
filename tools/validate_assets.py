@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """NoEdit Cloud Assets — Enterprise 8-Gate Quality & Play-Policy Validator."""
-
 from __future__ import annotations
 
 import hashlib
@@ -12,15 +11,14 @@ from typing import Any
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog.json"
-
 FORBIDDEN_EXTENSIONS = {".dex", ".jar", ".apk", ".aab", ".so", ".exe", ".dll", ".sh", ".bat", ".py"}
 VALID_ID_REGEX = re.compile(r"^[A-Za-z0-9_]+$")
 VALID_HEX_REGEX = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 
 MAX_FONT_BYTES = 2_500_000
 MAX_TEMPLATE_JSON_BYTES = 32_768
+MAX_ANIMATION_ITEM_BYTES = 2_048
 MAX_STATIC_PREVIEW_BYTES = 15_360
-MAX_ANIM_PREVIEW_BYTES = 25_600
 
 BUILTIN_FONT_IDS = {
     "DEFAULT", "DEFAULT_BOLD", "ROBOTO", "ROBOTO_BOLD", "POPPINS", "POPPINS_BOLD",
@@ -38,9 +36,18 @@ BUILTIN_FONT_IDS = {
     "CLOUD_PLAYFAIR", "CLOUD_RUBIK", "CLOUD_ORBITRON",
 }
 
+BUILTIN_IN_OUT_ANIMS = {
+    "fade", "wipe_left", "zoom_in", "zoom_out", "pop", "shrink",
+    "slide_up", "slide_right", "spin", "drop",
+    "typewriter", "karaoke", "wave", "elastic_bounce", "blur_in", "glitch",
+}
+BUILTIN_LOOP_ANIMS = {"fade", "pulse", "float", "heartbeat", "neon_flicker", "shake", "pendulum", "wave"}
+
 VALID_TEMPLATE_CATEGORIES = {"ALL", "CAPTIONS", "TITLES", "SOCIAL", "NEON", "BADGES"}
 VALID_FONT_CATEGORIES = {"ARABIC", "ENGLISH"}
 VALID_BG_SHAPES = {"RECTANGLE", "PILL", "PER_LINE_ROUNDED", "SPEECH_BUBBLE", "RIBBON"}
+VALID_ANIM_ROLES = {"IN", "OUT", "LOOP"}
+VALID_ANIM_CURVES = {"LINEAR", "EASE_OUT_CUBIC", "EASE_OUT_BACK", "SPRING_DAMPED", "BOUNCE", "SINE_WAVE"}
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -97,8 +104,11 @@ def validate() -> int:
 
     sections: dict[str, Any] = catalog.get("sections", {})
     known_font_ids = set(BUILTIN_FONT_IDS)
-
+    known_in_anims = set(BUILTIN_IN_OUT_ANIMS)
+    known_out_anims = set(BUILTIN_IN_OUT_ANIMS)
+    known_loop_anims = set(BUILTIN_LOOP_ANIMS)
     loaded_sections: dict[str, dict[str, Any]] = {}
+
     for sec_name, meta in sections.items():
         rel_path = meta.get("path", "")
         if not is_safe_rel_path(rel_path):
@@ -108,14 +118,12 @@ def validate() -> int:
         if not sec_file.exists():
             errors.append(f"[GATE-6] Missing section file: {rel_path}")
             continue
-
         actual_hash = sha256_file(sec_file)
         actual_size = sec_file.stat().st_size
         if meta.get("sha256") != actual_hash:
-            errors.append(f"[GATE-6] SHA-256 mismatch for {rel_path}: expected {meta.get('sha256')} got {actual_hash}")
+            errors.append(f"[GATE-6] SHA-256 mismatch for {rel_path}")
         if int(meta.get("sizeBytes", -1)) != actual_size:
-            errors.append(f"[GATE-6] sizeBytes mismatch for {rel_path}: expected {meta.get('sizeBytes')} got {actual_size}")
-
+            errors.append(f"[GATE-6] sizeBytes mismatch for {rel_path}")
         try:
             sec_json = json.loads(sec_file.read_text(encoding="utf-8"))
             loaded_sections[sec_name] = sec_json
@@ -127,6 +135,16 @@ def validate() -> int:
             for item in sec_json.get("items", []):
                 if item.get("id"):
                     known_font_ids.add(str(item["id"]).upper())
+        elif sec_name == "animations":
+            for item in sec_json.get("items", []):
+                role = str(item.get("role", "")).upper()
+                atype = str(item.get("type", "")).lower()
+                if role == "IN" and atype:
+                    known_in_anims.add(atype)
+                elif role == "OUT" and atype:
+                    known_out_anims.add(atype)
+                elif role == "LOOP" and atype:
+                    known_loop_anims.add(atype)
 
     for sec_name, sec_json in loaded_sections.items():
         seen_ids: set[str] = set()
@@ -143,6 +161,21 @@ def validate() -> int:
                 errors.append(f"[GATE-1] Duplicate ID '{item_id}' in {sec_name}")
             seen_ids.add(item_id)
 
+            if sec_name == "animations":
+                item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
+                if item_bytes > MAX_ANIMATION_ITEM_BYTES:
+                    errors.append(f"[GATE-4] Animation {item_id} exceeds {MAX_ANIMATION_ITEM_BYTES} bytes ({item_bytes})")
+                if str(item.get("role", "")).upper() not in VALID_ANIM_ROLES:
+                    errors.append(f"[GATE-1] Invalid animation role for {item_id}")
+                if not str(item.get("titleEn", "")).strip() or not str(item.get("titleAr", "")).strip():
+                    errors.append(f"[GATE-7] Missing titleEn/titleAr for animation {item_id}")
+                spec = item.get("spec")
+                if not isinstance(spec, dict):
+                    errors.append(f"[GATE-5] Missing spec object for animation {item_id}")
+                elif str(spec.get("curve", "")).upper() not in VALID_ANIM_CURVES:
+                    errors.append(f"[GATE-5] Invalid curve '{spec.get('curve')}' for animation {item_id}")
+                continue
+
             payload_rel = str(item.get("payloadPath", ""))
             if not is_safe_rel_path(payload_rel):
                 errors.append(f"[GATE-1] Unsafe payloadPath for {item_id}")
@@ -151,7 +184,6 @@ def validate() -> int:
             if not payload_file.exists():
                 errors.append(f"[GATE-6] Missing payload file {payload_rel} for {item_id}")
                 continue
-
             p_size = payload_file.stat().st_size
             p_hash = sha256_file(payload_file)
             if int(item.get("payloadSizeBytes", -1)) != p_size:
@@ -176,7 +208,6 @@ def validate() -> int:
                     errors.append(f"[GATE-1] Invalid template category for {item_id}")
                 if p_size > MAX_TEMPLATE_JSON_BYTES:
                     errors.append(f"[GATE-4] Template JSON {item_id} exceeds {MAX_TEMPLATE_JSON_BYTES} bytes")
-
                 preview_rel = item.get("previewPath")
                 if preview_rel:
                     if not is_safe_rel_path(preview_rel):
@@ -191,7 +222,6 @@ def validate() -> int:
                                 errors.append(f"[GATE-4] Preview {preview_rel} exceeds 15 KB ({pr_size} bytes)")
                             if not is_valid_webp_magic(preview_file):
                                 errors.append(f"[GATE-3] Preview {preview_rel} is not a valid WebP")
-
                 try:
                     tpl_payload = json.loads(payload_file.read_text(encoding="utf-8"))
                     font_ref = str(tpl_payload.get("fontFamily", "")).upper()
@@ -203,6 +233,17 @@ def validate() -> int:
                     solid_hex = tpl_payload.get("fillStyle", {}).get("solidColorHex", "#FFFFFFFF")
                     if not VALID_HEX_REGEX.match(str(solid_hex)):
                         errors.append(f"[GATE-5] Template {item_id} invalid solidColorHex '{solid_hex}'")
+                    anim_cfg = tpl_payload.get("animationConfig")
+                    if isinstance(anim_cfg, dict):
+                        in_t = anim_cfg.get("inType")
+                        out_t = anim_cfg.get("outType")
+                        loop_t = anim_cfg.get("loopType")
+                        if in_t and str(in_t).lower() not in known_in_anims:
+                            errors.append(f"[GATE-8] Template {item_id} references unknown inType '{in_t}'")
+                        if out_t and str(out_t).lower() not in known_out_anims:
+                            errors.append(f"[GATE-8] Template {item_id} references unknown outType '{out_t}'")
+                        if loop_t and str(loop_t).lower() not in known_loop_anims:
+                            errors.append(f"[GATE-8] Template {item_id} references unknown loopType '{loop_t}'")
                 except Exception as exc:
                     errors.append(f"[GATE-5] Failed parsing template payload {payload_rel}: {exc}")
 

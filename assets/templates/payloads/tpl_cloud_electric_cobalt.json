@@ -1,0 +1,67 @@
+{
+  "id": "tpl_cloud_electric_cobalt",
+  "category": "NEON",
+  "titleEn": "Electric Blue",
+  "titleAr": "أزرق كهربائي",
+  "previewWordEn": "VOLT",
+  "previewWordAr": "كهربائي",
+  "fontFamily": "CLOUD_AUDIOWIDE",
+  "typography": {
+    "isBold": false,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFE0F2FE",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF38BDF8",
+      "widthUnits": 2.0,
+      "opacity": 100.0
+    },
+    {
+      "colorHex": "#FF082F49",
+      "widthUnits": 1.6,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FF0EA5E9",
+    "glowRadius": 20.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "glitch",
+    "inDurationMs": 480,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "signal_blink",
+    "loopDurationMs": 1500
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "tpl_cloud_reels_punch_yellow",
+  "category": "SOCIAL",
+  "titleEn": "Reels Punch",
+  "titleAr": "ريلز أصفر",
+  "previewWordEn": "PUNCH!",
+  "previewWordAr": "ريلز!",
+  "fontFamily": "CLOUD_ZAIN_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFFFE600",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF000000",
+      "widthUnits": 3.8,
+      "opacity": 100.0
+    },
+    {
+      "colorHex": "#FFFFFFFF",
+      "widthUnits": 1.2,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#AA000000",
+    "blurRadius": 4.0,
+    "offsetX": 0.0,
+    "offsetY": 4.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "elastic_drop",
+    "inDurationMs": 500,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "tpl_cloud_holo_prism",
+  "category": "NEON",
+  "titleEn": "Holo Prism",
+  "titleAr": "هولوغرام",
+  "previewWordEn": "HOLO",
+  "previewWordAr": "هولو",
+  "fontFamily": "CLOUD_SYNE_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFA78BFA",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FF22D3EE",
+      "#FFA78BFA",
+      "#FFF472B6"
+    ],
+    "gradientStops": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "gradientAngleDeg": 30.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF0F172A",
+      "widthUnits": 2.4,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FF818CF8",
+    "glowRadius": 14.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "blur_slide_up",
+    "inDurationMs": 520,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "gentle_ripple",
+    "loopDurationMs": 2000
+  }
+}

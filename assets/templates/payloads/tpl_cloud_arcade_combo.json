@@ -1,0 +1,68 @@
+{
+  "id": "tpl_cloud_arcade_combo",
+  "category": "NEON",
+  "titleEn": "Arcade Combo",
+  "titleAr": "أركيد كومبو",
+  "previewWordEn": "COMBO!",
+  "previewWordAr": "أركيد!",
+  "fontFamily": "CLOUD_LUCKIEST_GUY",
+  "typography": {
+    "isBold": false,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFFDE047",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FFFDE047",
+      "#FFFB923C"
+    ],
+    "gradientStops": [
+      0.0,
+      1.0
+    ],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF000000",
+      "widthUnits": 3.4,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#FF7C2D12",
+    "blurRadius": 1.0,
+    "offsetX": 4.0,
+    "offsetY": 5.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FFF59E0B",
+    "glowRadius": 10.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "spring_pop",
+    "inDurationMs": 450,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

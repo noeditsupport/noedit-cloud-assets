@@ -1,0 +1,68 @@
+{
+  "id": "tpl_cloud_toxic_emerald",
+  "category": "NEON",
+  "titleEn": "Toxic Neon",
+  "titleAr": "نيون أخضر",
+  "previewWordEn": "TOXIC",
+  "previewWordAr": "نيون",
+  "fontFamily": "CLOUD_CHAKRA_PETCH_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FF22C55E",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FFD9F99D",
+      "#FF22C55E"
+    ],
+    "gradientStops": [
+      0.0,
+      1.0
+    ],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF052E16",
+      "widthUnits": 2.6,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FF22C55E",
+    "glowRadius": 18.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "flash_in",
+    "inDurationMs": 400,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "neon_flicker",
+    "loopDurationMs": 1600
+  }
+}

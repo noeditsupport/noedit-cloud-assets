@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_cap_netflix_soft",
+  "category": "CAPTIONS",
+  "titleEn": "Cinema Sub",
+  "titleAr": "ترجمة سينمائية",
+  "previewWordEn": "CINEMA",
+  "previewWordAr": "سينما",
+  "fontFamily": "CLOUD_IBM_PLEX_ARABIC_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFF8FAFC",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#E6000000",
+    "blurRadius": 10.0,
+    "offsetX": 0.0,
+    "offsetY": 4.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FF09090B",
+    "opacity": 65.0,
+    "cornerRadiusPercent": 20.0,
+    "paddingHorizontalUnits": 14.0,
+    "paddingVerticalUnits": 5.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "blur_slide_up",
+    "inDurationMs": 320,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

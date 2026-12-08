@@ -1,0 +1,70 @@
+{
+  "id": "tpl_cloud_solar_neon_gold",
+  "category": "NEON",
+  "titleEn": "Solar Gold",
+  "titleAr": "نيون ذهبي",
+  "previewWordEn": "SOLAR",
+  "previewWordAr": "شمسي",
+  "fontFamily": "CLOUD_RUSSO_ONE",
+  "typography": {
+    "isBold": false,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFFACC15",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FFFEF9C3",
+      "#FFFACC15",
+      "#FFEA580C"
+    ],
+    "gradientStops": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF422006",
+      "widthUnits": 2.2,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FFFACC15",
+    "glowRadius": 18.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "spring_pop",
+    "inDurationMs": 420,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "glow_pulse",
+    "loopDurationMs": 1800
+  }
+}

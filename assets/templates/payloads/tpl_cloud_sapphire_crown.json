@@ -1,0 +1,75 @@
+{
+  "id": "tpl_cloud_sapphire_crown",
+  "category": "TITLES",
+  "titleEn": "Sapphire Crown",
+  "titleAr": "ياقوت أزرق",
+  "previewWordEn": "CROWN",
+  "previewWordAr": "ياقوت",
+  "fontFamily": "CLOUD_MIRZA_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": -0.24
+  },
+  "fillStyle": {
+    "solidColorHex": "#FF2563EB",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FFBAE6FD",
+      "#FF2563EB",
+      "#FF1E3A8A"
+    ],
+    "gradientStops": [
+      0.0,
+      0.52,
+      1.0
+    ],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FFE0F2FE",
+      "widthUnits": 0.7,
+      "opacity": 100.0
+    },
+    {
+      "colorHex": "#FF0B1536",
+      "widthUnits": 2.5,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#CC000000",
+    "blurRadius": 12.0,
+    "offsetX": 0.0,
+    "offsetY": 5.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "rising_wave",
+    "inDurationMs": 600,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

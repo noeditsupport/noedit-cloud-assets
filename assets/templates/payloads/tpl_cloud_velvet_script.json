@@ -1,0 +1,70 @@
+{
+  "id": "tpl_cloud_velvet_script",
+  "category": "TITLES",
+  "titleEn": "Velvet Script",
+  "titleAr": "توقيع مخملي",
+  "previewWordEn": "Velvet",
+  "previewWordAr": "مخملي",
+  "fontFamily": "CLOUD_GREAT_VIBES",
+  "typography": {
+    "isBold": false,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFF472B6",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": [
+      "#FFFCE7F3",
+      "#FFF9A8D4",
+      "#FFF472B6"
+    ],
+    "gradientStops": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "gradientAngleDeg": 0.0
+  },
+  "strokes": [
+    {
+      "colorHex": "#FF4A042E",
+      "widthUnits": 1.4,
+      "opacity": 100.0
+    }
+  ],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#AA000000",
+    "blurRadius": 10.0,
+    "offsetX": 0.0,
+    "offsetY": 4.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FFF472B6",
+    "glowRadius": 8.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "blur_in",
+    "inDurationMs": 650,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "breathing",
+    "loopDurationMs": 2600
+  }
+}

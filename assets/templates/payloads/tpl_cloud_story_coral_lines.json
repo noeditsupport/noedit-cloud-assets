@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_story_coral_lines",
+  "category": "SOCIAL",
+  "titleEn": "Coral Story",
+  "titleAr": "ستوري مرجاني",
+  "previewWordEn": "STORY",
+  "previewWordAr": "ستوري",
+  "fontFamily": "CLOUD_MADA_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFFFFFFF",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#55000000",
+    "blurRadius": 4.0,
+    "offsetX": 0.0,
+    "offsetY": 2.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FFFF4D6D",
+    "opacity": 95.0,
+    "cornerRadiusPercent": 48.0,
+    "paddingHorizontalUnits": 14.0,
+    "paddingVerticalUnits": 6.0,
+    "shape": "PER_LINE_ROUNDED"
+  },
+  "animationConfig": {
+    "inType": "rapid_type",
+    "inDurationMs": 650,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

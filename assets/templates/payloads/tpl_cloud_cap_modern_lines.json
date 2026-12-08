@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_cap_modern_lines",
+  "category": "CAPTIONS",
+  "titleEn": "Modern Lines",
+  "titleAr": "شرح أسطر عصرية",
+  "previewWordEn": "MODERN",
+  "previewWordAr": "عصري",
+  "fontFamily": "CLOUD_MADA_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FFFFFFFF",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FF18181B",
+    "opacity": 82.0,
+    "cornerRadiusPercent": 32.0,
+    "paddingHorizontalUnits": 12.0,
+    "paddingVerticalUnits": 5.0,
+    "shape": "PER_LINE_ROUNDED"
+  },
+  "animationConfig": {
+    "inType": "rapid_type",
+    "inDurationMs": 450,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "tpl_cloud_quote_cream_bubble",
+  "category": "BADGES",
+  "titleEn": "Quote Bubble",
+  "titleAr": "فقاعة اقتباس",
+  "previewWordEn": "QUOTE",
+  "previewWordAr": "اقتباس",
+  "fontFamily": "CLOUD_MARKAZI_TEXT_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.0,
+    "lineHeightMultiplier": 1.08,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FF1F2937",
+    "isGradient": false,
+    "isRadialGradient": false,
+    "gradientColorHexes": [],
+    "gradientStops": [],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [],
+  "shadow": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "blurRadius": 0.0,
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "glowEnabled": false,
+    "glowColorHex": "#00000000",
+    "glowRadius": 0.0
+  },
+  "background": {
+    "enabled": true,
+    "colorHex": "#FFFEF3C7",
+    "opacity": 98.0,
+    "cornerRadiusPercent": 48.0,
+    "paddingHorizontalUnits": 18.0,
+    "paddingVerticalUnits": 9.0,
+    "shape": "SPEECH_BUBBLE"
+  },
+  "animationConfig": {
+    "inType": "elastic_bounce",
+    "inDurationMs": 480,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": null,
+    "loopDurationMs": 1600
+  }
+}
