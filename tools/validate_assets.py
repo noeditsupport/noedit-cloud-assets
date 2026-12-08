@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""NoEdit Cloud Assets — Enterprise 8-Gate Quality & Play-Policy Validator."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import re
+import sys
+from typing import Any
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+CATALOG_PATH = REPO_ROOT / "catalog.json"
+
+FORBIDDEN_EXTENSIONS = {".dex", ".jar", ".apk", ".aab", ".so", ".exe", ".dll", ".sh", ".bat", ".py"}
+VALID_ID_REGEX = re.compile(r"^[A-Za-z0-9_]+$")
+VALID_HEX_REGEX = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
+
+MAX_FONT_BYTES = 2_500_000
+MAX_TEMPLATE_JSON_BYTES = 32_768
+MAX_STATIC_PREVIEW_BYTES = 15_360
+MAX_ANIM_PREVIEW_BYTES = 25_600
+
+BUILTIN_FONT_IDS = {
+    "DEFAULT", "DEFAULT_BOLD", "ROBOTO", "ROBOTO_BOLD", "POPPINS", "POPPINS_BOLD",
+    "MONTSERRAT", "MONTSERRAT_BOLD", "OSWALD", "OSWALD_BOLD", "CAIRO", "CAIRO_BOLD",
+    "TAJAWAL", "TAJAWAL_BOLD", "LALEZAR", "ALMARAI", "ALMARAI_BOLD",
+    "ALEXANDRIA", "ALEXANDRIA_BOLD", "BEIRUTI", "BEIRUTI_BOLD", "BEBAS_NEUE",
+    "CINZEL", "CINZEL_BOLD", "LEMONADA", "LEMONADA_BOLD", "MICHROMA",
+    "ORIGINAL_SURFER", "REEM_KUFI_INK",
+    "CLOUD_AMIRI", "CLOUD_AMIRI_BOLD", "CLOUD_AREF_RUQAA", "CLOUD_AREF_RUQAA_BOLD",
+    "CLOUD_EL_MESSIRI", "CLOUD_CHANGA", "CLOUD_READEX_PRO", "CLOUD_KUFAM",
+    "CLOUD_NOTO_KUFI_ARABIC", "CLOUD_RAKKAS", "CLOUD_MARHEY", "CLOUD_VEXA_HARMATTAN",
+    "CLOUD_HARMATTAN_BOLD", "CLOUD_LATEEF", "CLOUD_LATEEF_BOLD", "CLOUD_VIBES",
+    "CLOUD_ANTON", "CLOUD_PACIFICO", "CLOUD_LOBSTER", "CLOUD_PERMANENT_MARKER",
+    "CLOUD_RIGHTEOUS", "CLOUD_BANGERS", "CLOUD_ABRIL_FATFACE", "CLOUD_DANCING_SCRIPT",
+    "CLOUD_PLAYFAIR", "CLOUD_RUBIK", "CLOUD_ORBITRON",
+}
+
+VALID_TEMPLATE_CATEGORIES = {"ALL", "CAPTIONS", "TITLES", "SOCIAL", "NEON", "BADGES"}
+VALID_FONT_CATEGORIES = {"ARABIC", "ENGLISH"}
+VALID_BG_SHAPES = {"RECTANGLE", "PILL", "PER_LINE_ROUNDED", "SPEECH_BUBBLE", "RIBBON"}
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def is_valid_font_magic(path: pathlib.Path) -> bool:
+    if path.stat().st_size < 4096:
+        return False
+    header = path.read_bytes()[:4]
+    return header in (b"\x00\x01\x00\x00", b"OTTO", b"true")
+
+
+def is_valid_webp_magic(path: pathlib.Path) -> bool:
+    data = path.read_bytes()[:12]
+    return len(data) == 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+
+
+def is_safe_rel_path(rel: str) -> bool:
+    if not rel or rel.startswith("/") or ".." in pathlib.PurePosixPath(rel).parts:
+        return False
+    return True
+
+
+def validate() -> int:
+    errors: list[str] = []
+
+    assets_dir = REPO_ROOT / "assets"
+    if assets_dir.exists():
+        for f in assets_dir.rglob("*"):
+            if f.is_file() and f.suffix.lower() in FORBIDDEN_EXTENSIONS:
+                errors.append(f"[GATE-2 DCL VIOLATION] Forbidden file in assets/: {f.relative_to(REPO_ROOT)}")
+
+    if not CATALOG_PATH.exists():
+        errors.append("[GATE-1] Missing root catalog.json")
+        return report_and_exit(errors)
+
+    try:
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"[GATE-1] Invalid JSON in catalog.json: {exc}")
+        return report_and_exit(errors)
+
+    for req_key in ("schemaVersion", "catalogVersion", "minEngineVersion", "cdnBaseUrl", "sections"):
+        if req_key not in catalog:
+            errors.append(f"[GATE-1] catalog.json missing required field: {req_key}")
+
+    if not str(catalog.get("cdnBaseUrl", "")).startswith("https://cdn.jsdelivr.net/gh/"):
+        errors.append("[GATE-1] cdnBaseUrl must start with https://cdn.jsdelivr.net/gh/")
+
+    sections: dict[str, Any] = catalog.get("sections", {})
+    known_font_ids = set(BUILTIN_FONT_IDS)
+
+    loaded_sections: dict[str, dict[str, Any]] = {}
+    for sec_name, meta in sections.items():
+        rel_path = meta.get("path", "")
+        if not is_safe_rel_path(rel_path):
+            errors.append(f"[GATE-1] Unsafe section path for {sec_name}: {rel_path}")
+            continue
+        sec_file = REPO_ROOT / rel_path
+        if not sec_file.exists():
+            errors.append(f"[GATE-6] Missing section file: {rel_path}")
+            continue
+
+        actual_hash = sha256_file(sec_file)
+        actual_size = sec_file.stat().st_size
+        if meta.get("sha256") != actual_hash:
+            errors.append(f"[GATE-6] SHA-256 mismatch for {rel_path}: expected {meta.get('sha256')} got {actual_hash}")
+        if int(meta.get("sizeBytes", -1)) != actual_size:
+            errors.append(f"[GATE-6] sizeBytes mismatch for {rel_path}: expected {meta.get('sizeBytes')} got {actual_size}")
+
+        try:
+            sec_json = json.loads(sec_file.read_text(encoding="utf-8"))
+            loaded_sections[sec_name] = sec_json
+        except Exception as exc:
+            errors.append(f"[GATE-1] Invalid JSON in {rel_path}: {exc}")
+            continue
+
+        if sec_name == "fonts":
+            for item in sec_json.get("items", []):
+                if item.get("id"):
+                    known_font_ids.add(str(item["id"]).upper())
+
+    for sec_name, sec_json in loaded_sections.items():
+        seen_ids: set[str] = set()
+        items = sec_json.get("items", [])
+        expected_count = int(sections[sec_name].get("itemCount", -1))
+        if len(items) != expected_count:
+            errors.append(f"[GATE-1] itemCount mismatch in {sec_name}: meta={expected_count}, actual={len(items)}")
+
+        for item in items:
+            item_id = str(item.get("id", ""))
+            if not VALID_ID_REGEX.match(item_id):
+                errors.append(f"[GATE-1] Invalid ID '{item_id}' in {sec_name}")
+            if item_id in seen_ids:
+                errors.append(f"[GATE-1] Duplicate ID '{item_id}' in {sec_name}")
+            seen_ids.add(item_id)
+
+            payload_rel = str(item.get("payloadPath", ""))
+            if not is_safe_rel_path(payload_rel):
+                errors.append(f"[GATE-1] Unsafe payloadPath for {item_id}")
+                continue
+            payload_file = REPO_ROOT / payload_rel
+            if not payload_file.exists():
+                errors.append(f"[GATE-6] Missing payload file {payload_rel} for {item_id}")
+                continue
+
+            p_size = payload_file.stat().st_size
+            p_hash = sha256_file(payload_file)
+            if int(item.get("payloadSizeBytes", -1)) != p_size:
+                errors.append(f"[GATE-6] payloadSizeBytes mismatch for {item_id}")
+            if item.get("payloadSha256") != p_hash:
+                errors.append(f"[GATE-6] payloadSha256 mismatch for {item_id}")
+
+            if sec_name == "fonts":
+                if not str(item.get("displayName", "")).strip():
+                    errors.append(f"[GATE-7] Empty displayName for font {item_id}")
+                if item.get("category") not in VALID_FONT_CATEGORIES:
+                    errors.append(f"[GATE-1] Invalid font category for {item_id}")
+                if p_size > MAX_FONT_BYTES:
+                    errors.append(f"[GATE-4] Font {item_id} exceeds {MAX_FONT_BYTES} bytes ({p_size})")
+                if not is_valid_font_magic(payload_file):
+                    errors.append(f"[GATE-3] Invalid TTF/OTF magic bytes for font {item_id}")
+
+            elif sec_name == "templates":
+                if not str(item.get("titleEn", "")).strip() or not str(item.get("titleAr", "")).strip():
+                    errors.append(f"[GATE-7] Missing titleEn/titleAr for template {item_id}")
+                if item.get("category") not in VALID_TEMPLATE_CATEGORIES:
+                    errors.append(f"[GATE-1] Invalid template category for {item_id}")
+                if p_size > MAX_TEMPLATE_JSON_BYTES:
+                    errors.append(f"[GATE-4] Template JSON {item_id} exceeds {MAX_TEMPLATE_JSON_BYTES} bytes")
+
+                preview_rel = item.get("previewPath")
+                if preview_rel:
+                    if not is_safe_rel_path(preview_rel):
+                        errors.append(f"[GATE-8] Unsafe previewPath for {item_id}")
+                    else:
+                        preview_file = REPO_ROOT / preview_rel
+                        if not preview_file.exists():
+                            errors.append(f"[GATE-8] Missing preview file {preview_rel} for {item_id}")
+                        else:
+                            pr_size = preview_file.stat().st_size
+                            if pr_size > MAX_STATIC_PREVIEW_BYTES:
+                                errors.append(f"[GATE-4] Preview {preview_rel} exceeds 15 KB ({pr_size} bytes)")
+                            if not is_valid_webp_magic(preview_file):
+                                errors.append(f"[GATE-3] Preview {preview_rel} is not a valid WebP")
+
+                try:
+                    tpl_payload = json.loads(payload_file.read_text(encoding="utf-8"))
+                    font_ref = str(tpl_payload.get("fontFamily", "")).upper()
+                    if font_ref not in known_font_ids:
+                        errors.append(f"[GATE-8] Template {item_id} references unknown fontFamily '{font_ref}'")
+                    bg_shape = tpl_payload.get("background", {}).get("shape", "RECTANGLE")
+                    if bg_shape not in VALID_BG_SHAPES:
+                        errors.append(f"[GATE-5] Template {item_id} invalid background shape '{bg_shape}'")
+                    solid_hex = tpl_payload.get("fillStyle", {}).get("solidColorHex", "#FFFFFFFF")
+                    if not VALID_HEX_REGEX.match(str(solid_hex)):
+                        errors.append(f"[GATE-5] Template {item_id} invalid solidColorHex '{solid_hex}'")
+                except Exception as exc:
+                    errors.append(f"[GATE-5] Failed parsing template payload {payload_rel}: {exc}")
+
+    return report_and_exit(errors)
+
+
+def report_and_exit(errors: list[str]) -> int:
+    if errors:
+        print(f"VALIDATION FAILED ({len(errors)} error(s)):", file=sys.stderr)
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        return 1
+    print("VALIDATION PASSED: All 8 Enterprise & Google Play Policy Gates succeeded.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(validate())

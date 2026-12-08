@@ -1,0 +1,58 @@
+{
+  "id": "tpl_cloud_royal_emerald",
+  "category": "TITLES",
+  "titleEn": "Royal Emerald",
+  "titleAr": "زمردي ملكي",
+  "previewWordEn": "EMERALD",
+  "previewWordAr": "زمردي",
+  "fontFamily": "CLOUD_AMIRI_BOLD",
+  "typography": {
+    "isBold": true,
+    "isItalic": false,
+    "isUnderline": false,
+    "textAlign": "CENTER",
+    "textDirection": "AUTO",
+    "letterSpacing": 0.04,
+    "lineHeightMultiplier": 1.05,
+    "textCase": "NONE",
+    "curveRadius": 0.0
+  },
+  "fillStyle": {
+    "solidColorHex": "#FF10B981",
+    "isGradient": true,
+    "isRadialGradient": false,
+    "gradientColorHexes": ["#FFA7F3D0", "#FF10B981", "#FF047857"],
+    "gradientStops": [0.0, 0.5, 1.0],
+    "gradientAngleDeg": 90.0
+  },
+  "strokes": [
+    { "colorHex": "#FF064E3B", "widthUnits": 2.4, "opacity": 100.0 }
+  ],
+  "shadow": {
+    "enabled": true,
+    "colorHex": "#CC000000",
+    "blurRadius": 12.0,
+    "offsetX": 0.0,
+    "offsetY": 5.0,
+    "glowEnabled": true,
+    "glowColorHex": "#FF34D399",
+    "glowRadius": 10.0
+  },
+  "background": {
+    "enabled": false,
+    "colorHex": "#00000000",
+    "opacity": 100.0,
+    "cornerRadiusPercent": 0.0,
+    "paddingHorizontalUnits": 0.0,
+    "paddingVerticalUnits": 0.0,
+    "shape": "RECTANGLE"
+  },
+  "animationConfig": {
+    "inType": "fade",
+    "inDurationMs": 550,
+    "outType": null,
+    "outDurationMs": 500,
+    "loopType": "float",
+    "loopDurationMs": 1800
+  }
+}

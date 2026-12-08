@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": 2026120802,
+  "minEngineVersion": 1,
+  "generatedAtUtc": "2026-12-08T12:36:03Z",
+  "cdnBaseUrl": "https://cdn.jsdelivr.net/gh/noeditsupport/noedit-cloud-assets@main",
+  "sections": {
+    "fonts": {
+      "version": 1,
+      "path": "sections/fonts.json",
+      "sha256": "d4777e5e2f79c5296bc43d64322b9630747033a781850c1c1d3cf633e7d21aee",
+      "sizeBytes": 56,
+      "itemCount": 0
+    },
+    "templates": {
+      "version": 1,
+      "path": "sections/templates.json",
+      "sha256": "84cdd601e313f62a23a85f2734fe5566059b48658f555fa2581889ad66ad8dea",
+      "sizeBytes": 686,
+      "itemCount": 1
+    }
+  }
+}

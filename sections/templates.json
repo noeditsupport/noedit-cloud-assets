@@ -1,0 +1,24 @@
+{
+  "section": "templates",
+  "version": 1,
+  "items": [
+    {
+      "id": "tpl_cloud_royal_emerald",
+      "category": "TITLES",
+      "titleEn": "Royal Emerald",
+      "titleAr": "زمردي ملكي",
+      "previewWordEn": "EMERALD",
+      "previewWordAr": "زمردي",
+      "fontFamily": "CLOUD_AMIRI_BOLD",
+      "hasMotion": true,
+      "minEngineVersion": 1,
+      "previewPath": null,
+      "previewSizeBytes": 0,
+      "payloadPath": "assets/templates/payloads/tpl_cloud_royal_emerald.json",
+      "payloadSizeBytes": 1426,
+      "payloadSha256": "946ba19e3076eb637afac88a960725ee0ff1d1f8be581a919a07b38013feaa75",
+      "isPro": false,
+      "isFeatured": true
+    }
+  ]
+}
