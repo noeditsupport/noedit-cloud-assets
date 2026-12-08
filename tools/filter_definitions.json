@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "flt_cloud_silk_skin",
+      "categoryKey": "portrait",
+      "titleEn": "Silk Skin",
+      "titleAr": "بشرة حريرية",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.78,
+      "sampleImageId": "portrait_natural",
+      "isNew": true,
+      "sortOrder": 1,
+      "tags": [
+        "portrait",
+        "skin",
+        "soft",
+        "beauty"
+      ],
+      "lutRecipe": "silk_skin",
+      "categoryEn": "Portrait",
+      "categoryAr": "بورتريه"
+    },
+    {
+      "id": "flt_cloud_paris_glow",
+      "categoryKey": "portrait",
+      "titleEn": "Paris Glow",
+      "titleAr": "توهج باريس",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.8,
+      "sampleImageId": "portrait_natural",
+      "isNew": true,
+      "sortOrder": 2,
+      "tags": [
+        "portrait",
+        "warm",
+        "glow"
+      ],
+      "colorSpec": {
+        "exposure": 0.12,
+        "contrast": 0.94,
+        "saturation": 0.92,
+        "temperature": 0.16,
+        "tint": 0.05,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.04,
+        "shadowsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "highlightsTintRgb": [
+          0.07,
+          0.04,
+          0.0
+        ],
+        "vignette": 0.0,
+        "grain": 0.0
+      },
+      "categoryEn": "Portrait",
+      "categoryAr": "بورتريه"
+    },
+    {
+      "id": "flt_cloud_studio_peach",
+      "categoryKey": "portrait",
+      "titleEn": "Studio Peach",
+      "titleAr": "خوخي استوديو",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.82,
+      "sampleImageId": "cafe_warm",
+      "isNew": true,
+      "sortOrder": 3,
+      "tags": [
+        "portrait",
+        "peach",
+        "studio"
+      ],
+      "lutRecipe": "studio_peach",
+      "categoryEn": "Portrait",
+      "categoryAr": "بورتريه"
+    },
+    {
+      "id": "flt_cloud_clean_editorial",
+      "categoryKey": "portrait",
+      "titleEn": "Clean Editorial",
+      "titleAr": "تحريري نقي",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.75,
+      "sampleImageId": "portrait_natural",
+      "isNew": true,
+      "sortOrder": 4,
+      "tags": [
+        "portrait",
+        "editorial",
+        "clean"
+      ],
+      "colorSpec": {
+        "exposure": 0.08,
+        "contrast": 1.08,
+        "saturation": 0.88,
+        "temperature": -0.04,
+        "tint": 0.0,
+        "vibrance": 0.18,
+        "highlights": -0.1,
+        "shadows": 0.14,
+        "fadeLift": 0.0,
+        "shadowsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "highlightsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vignette": 0.0,
+        "grain": 0.0
+      },
+      "categoryEn": "Portrait",
+      "categoryAr": "بورتريه"
+    },
+    {
+      "id": "flt_cloud_blockbuster_2383",
+      "categoryKey": "cinema",
+      "titleEn": "Kodak 2383",
+      "titleAr": "كوداك 2383",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.85,
+      "sampleImageId": "urban_street",
+      "isNew": true,
+      "sortOrder": 5,
+      "tags": [
+        "cinema",
+        "kodak",
+        "2383",
+        "teal"
+      ],
+      "lutRecipe": "blockbuster_2383",
+      "categoryEn": "Cinema",
+      "categoryAr": "سينما"
+    },
+    {
+      "id": "flt_cloud_dune_sand",
+      "categoryKey": "cinema",
+      "titleEn": "Dune Sand",
+      "titleAr": "رمال سينمائية",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.84,
+      "sampleImageId": "golden_sunset",
+      "isNew": true,
+      "sortOrder": 6,
+      "tags": [
+        "cinema",
+        "desert",
+        "warm"
+      ],
+      "lutRecipe": "dune_sand",
+      "categoryEn": "Cinema",
+      "categoryAr": "سينما"
+    },
+    {
+      "id": "flt_cloud_noir_teal",
+      "categoryKey": "cinema",
+      "titleEn": "Noir Teal",
+      "titleAr": "سيان داكن",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.82,
+      "sampleImageId": "urban_street",
+      "isNew": true,
+      "sortOrder": 7,
+      "tags": [
+        "cinema",
+        "noir",
+        "teal"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 1.18,
+        "saturation": 0.82,
+        "temperature": -0.14,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": -0.16,
+        "fadeLift": 0.0,
+        "shadowsTintRgb": [
+          -0.06,
+          0.06,
+          0.1
+        ],
+        "highlightsTintRgb": [
+          0.08,
+          0.03,
+          -0.04
+        ],
+        "vignette": 0.28,
+        "grain": 0.0
+      },
+      "categoryEn": "Cinema",
+      "categoryAr": "سينما"
+    },
+    {
+      "id": "flt_cloud_anamorphic_warm",
+      "categoryKey": "cinema",
+      "titleEn": "Anamorphic Warm",
+      "titleAr": "دافئ أنامورفيك",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.8,
+      "sampleImageId": "golden_sunset",
+      "isNew": true,
+      "sortOrder": 8,
+      "tags": [
+        "cinema",
+        "anamorphic",
+        "warm"
+      ],
+      "colorSpec": {
+        "exposure": 0.04,
+        "contrast": 1.12,
+        "saturation": 1.06,
+        "temperature": 0.22,
+        "tint": -0.04,
+        "vibrance": 0.0,
+        "highlights": -0.08,
+        "shadows": 0.0,
+        "fadeLift": 0.0,
+        "shadowsTintRgb": [
+          -0.04,
+          0.02,
+          0.06
+        ],
+        "highlightsTintRgb": [
+          0.1,
+          0.05,
+          -0.02
+        ],
+        "vignette": 0.22,
+        "grain": 0.0
+      },
+      "categoryEn": "Cinema",
+      "categoryAr": "سينما"
+    },
+    {
+      "id": "flt_cloud_alpine_pine",
+      "categoryKey": "nature",
+      "titleEn": "Alpine Pine",
+      "titleAr": "صنوبر الألب",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.82,
+      "sampleImageId": "nature_emerald",
+      "isNew": true,
+      "sortOrder": 9,
+      "tags": [
+        "nature",
+        "forest",
+        "pine"
+      ],
+      "lutRecipe": "alpine_pine",
+      "categoryEn": "Nature",
+      "categoryAr": "طبيعة"
+    },
+    {
+      "id": "flt_cloud_emerald_mist",
+      "categoryKey": "nature",
+      "titleEn": "Emerald Mist",
+      "titleAr": "ضباب زمردي",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.78,
+      "sampleImageId": "nature_emerald",
+      "isNew": true,
+      "sortOrder": 10,
+      "tags": [
+        "nature",
+        "emerald",
+        "mist"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 0.96,
+        "saturation": 0.86,
+        "temperature": -0.12,
+        "tint": -0.08,
+        "vibrance": 0.22,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.05,
+        "shadowsTintRgb": [
+          -0.04,
+          0.05,
+          0.06
+        ],
+        "highlightsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vignette": 0.0,
+        "grain": 0.0
+      },
+      "categoryEn": "Nature",
+      "categoryAr": "طبيعة"
+    },
+    {
+      "id": "flt_cloud_tropical_aqua",
+      "categoryKey": "nature",
+      "titleEn": "Tropical Aqua",
+      "titleAr": "أزرق استوائي",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.8,
+      "sampleImageId": "nature_emerald",
+      "isNew": true,
+      "sortOrder": 11,
+      "tags": [
+        "nature",
+        "aqua",
+        "tropical"
+      ],
+      "lutRecipe": "tropical_aqua",
+      "categoryEn": "Nature",
+      "categoryAr": "طبيعة"
+    },
+    {
+      "id": "flt_cloud_autumn_amber",
+      "categoryKey": "nature",
+      "titleEn": "Autumn Amber",
+      "titleAr": "كهرمان الخريف",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.82,
+      "sampleImageId": "golden_sunset",
+      "isNew": true,
+      "sortOrder": 12,
+      "tags": [
+        "nature",
+        "autumn",
+        "amber"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 1.1,
+        "saturation": 1.12,
+        "temperature": 0.3,
+        "tint": 0.04,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.0,
+        "shadowsTintRgb": [
+          0.04,
+          0.01,
+          -0.05
+        ],
+        "highlightsTintRgb": [
+          0.12,
+          0.05,
+          -0.04
+        ],
+        "vignette": 0.18,
+        "grain": 0.0
+      },
+      "categoryEn": "Nature",
+      "categoryAr": "طبيعة"
+    },
+    {
+      "id": "flt_cloud_tokyo_neon",
+      "categoryKey": "night_neon",
+      "titleEn": "Tokyo Neon",
+      "titleAr": "نيون طوكيو",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.88,
+      "sampleImageId": "night_neon",
+      "isNew": true,
+      "sortOrder": 13,
+      "tags": [
+        "night",
+        "neon",
+        "tokyo"
+      ],
+      "lutRecipe": "tokyo_neon",
+      "categoryEn": "Night & Neon",
+      "categoryAr": "ليل ونيون"
+    },
+    {
+      "id": "flt_cloud_midnight_indigo",
+      "categoryKey": "night_neon",
+      "titleEn": "Midnight Indigo",
+      "titleAr": "نيلي منتصف الليل",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.84,
+      "sampleImageId": "night_neon",
+      "isNew": true,
+      "sortOrder": 14,
+      "tags": [
+        "night",
+        "indigo",
+        "dark"
+      ],
+      "colorSpec": {
+        "exposure": -0.08,
+        "contrast": 1.2,
+        "saturation": 0.9,
+        "temperature": -0.28,
+        "tint": 0.1,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.0,
+        "shadowsTintRgb": [
+          -0.04,
+          -0.02,
+          0.12
+        ],
+        "highlightsTintRgb": [
+          0.02,
+          0.06,
+          0.1
+        ],
+        "vignette": 0.32,
+        "grain": 0.0
+      },
+      "categoryEn": "Night & Neon",
+      "categoryAr": "ليل ونيون"
+    },
+    {
+      "id": "flt_cloud_blade_magenta",
+      "categoryKey": "night_neon",
+      "titleEn": "Blade Magenta",
+      "titleAr": "ماجنتا ليلي",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.85,
+      "sampleImageId": "night_neon",
+      "isNew": true,
+      "sortOrder": 15,
+      "tags": [
+        "night",
+        "magenta",
+        "cyber"
+      ],
+      "lutRecipe": "blade_magenta",
+      "categoryEn": "Night & Neon",
+      "categoryAr": "ليل ونيون"
+    },
+    {
+      "id": "flt_cloud_velvet_night",
+      "categoryKey": "night_neon",
+      "titleEn": "Velvet Night",
+      "titleAr": "ليل مخملي",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.8,
+      "sampleImageId": "night_neon",
+      "isNew": true,
+      "sortOrder": 16,
+      "tags": [
+        "night",
+        "velvet",
+        "moody"
+      ],
+      "colorSpec": {
+        "exposure": -0.05,
+        "contrast": 1.14,
+        "saturation": 0.84,
+        "temperature": -0.16,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "highlights": -0.15,
+        "shadows": 0.12,
+        "fadeLift": 0.04,
+        "shadowsTintRgb": [
+          -0.02,
+          0.04,
+          0.08
+        ],
+        "highlightsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vignette": 0.35,
+        "grain": 0.0
+      },
+      "categoryEn": "Night & Neon",
+      "categoryAr": "ليل ونيون"
+    },
+    {
+      "id": "flt_cloud_fuji_superia",
+      "categoryKey": "vintage",
+      "titleEn": "Fuji Superia",
+      "titleAr": "فوجي سوبيريا",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.82,
+      "sampleImageId": "cafe_warm",
+      "isNew": true,
+      "sortOrder": 17,
+      "tags": [
+        "vintage",
+        "fuji",
+        "film"
+      ],
+      "lutRecipe": "fuji_superia",
+      "categoryEn": "Vintage",
+      "categoryAr": "عتيق"
+    },
+    {
+      "id": "flt_cloud_polaroid_77",
+      "categoryKey": "vintage",
+      "titleEn": "Polaroid 77",
+      "titleAr": "بولارويد 77",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.8,
+      "sampleImageId": "cafe_warm",
+      "isNew": true,
+      "sortOrder": 18,
+      "tags": [
+        "vintage",
+        "polaroid",
+        "retro"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 0.92,
+        "saturation": 0.85,
+        "temperature": 0.18,
+        "tint": -0.06,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.09,
+        "shadowsTintRgb": [
+          0.03,
+          0.04,
+          -0.03
+        ],
+        "highlightsTintRgb": [
+          0.08,
+          0.05,
+          -0.02
+        ],
+        "vignette": 0.26,
+        "grain": 0.09
+      },
+      "categoryEn": "Vintage",
+      "categoryAr": "عتيق"
+    },
+    {
+      "id": "flt_cloud_kodachrome_64",
+      "categoryKey": "vintage",
+      "titleEn": "Kodachrome 64",
+      "titleAr": "كوداكروم 64",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.84,
+      "sampleImageId": "golden_sunset",
+      "isNew": true,
+      "sortOrder": 19,
+      "tags": [
+        "vintage",
+        "kodachrome",
+        "classic"
+      ],
+      "lutRecipe": "kodachrome_64",
+      "categoryEn": "Vintage",
+      "categoryAr": "عتيق"
+    },
+    {
+      "id": "flt_cloud_coffee_fade",
+      "categoryKey": "vintage",
+      "titleEn": "Coffee Fade",
+      "titleAr": "بهتان القهوة",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.78,
+      "sampleImageId": "cafe_warm",
+      "isNew": true,
+      "sortOrder": 20,
+      "tags": [
+        "vintage",
+        "coffee",
+        "matte"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 0.95,
+        "saturation": 0.76,
+        "temperature": 0.24,
+        "tint": 0.03,
+        "vibrance": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "fadeLift": 0.07,
+        "shadowsTintRgb": [
+          0.06,
+          0.02,
+          -0.04
+        ],
+        "highlightsTintRgb": [
+          0.06,
+          0.03,
+          -0.02
+        ],
+        "vignette": 0.0,
+        "grain": 0.06
+      },
+      "categoryEn": "Vintage",
+      "categoryAr": "عتيق"
+    },
+    {
+      "id": "flt_cloud_leica_mono",
+      "categoryKey": "bw",
+      "titleEn": "Leica Mono",
+      "titleAr": "لايكا أحادي",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.9,
+      "sampleImageId": "bw_contrast",
+      "isNew": true,
+      "sortOrder": 21,
+      "tags": [
+        "bw",
+        "leica",
+        "monochrome"
+      ],
+      "lutRecipe": "leica_mono",
+      "categoryEn": "B&W",
+      "categoryAr": "أبيض وأسود"
+    },
+    {
+      "id": "flt_cloud_tri_x_400",
+      "categoryKey": "bw",
+      "titleEn": "Tri-X 400",
+      "titleAr": "تراي إكس 400",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.88,
+      "sampleImageId": "bw_contrast",
+      "isNew": true,
+      "sortOrder": 22,
+      "tags": [
+        "bw",
+        "film",
+        "contrast"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 1.28,
+        "saturation": 0.0,
+        "temperature": 0.0,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "highlights": 0.1,
+        "shadows": -0.12,
+        "fadeLift": 0.03,
+        "shadowsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "highlightsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vignette": 0.22,
+        "grain": 0.11
+      },
+      "categoryEn": "B&W",
+      "categoryAr": "أبيض وأسود"
+    },
+    {
+      "id": "flt_cloud_silver_noir",
+      "categoryKey": "bw",
+      "titleEn": "Silver Noir",
+      "titleAr": "فضة نوار",
+      "mode": "LUT_3D",
+      "lutDimension": 16,
+      "defaultIntensity": 0.9,
+      "sampleImageId": "urban_street",
+      "isNew": true,
+      "sortOrder": 23,
+      "tags": [
+        "bw",
+        "silver",
+        "noir"
+      ],
+      "lutRecipe": "silver_noir",
+      "categoryEn": "B&W",
+      "categoryAr": "أبيض وأسود"
+    },
+    {
+      "id": "flt_cloud_soft_matte_bw",
+      "categoryKey": "bw",
+      "titleEn": "Soft Matte B&W",
+      "titleAr": "أحادي مطفي",
+      "mode": "PARAMETRIC",
+      "defaultIntensity": 0.85,
+      "sampleImageId": "portrait_natural",
+      "isNew": true,
+      "sortOrder": 24,
+      "tags": [
+        "bw",
+        "matte",
+        "soft"
+      ],
+      "colorSpec": {
+        "exposure": 0.0,
+        "contrast": 0.96,
+        "saturation": 0.0,
+        "temperature": 0.0,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "highlights": -0.08,
+        "shadows": 0.15,
+        "fadeLift": 0.09,
+        "shadowsTintRgb": [
+          0.02,
+          0.015,
+          0.0
+        ],
+        "highlightsTintRgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vignette": 0.0,
+        "grain": 0.05
+      },
+      "categoryEn": "B&W",
+      "categoryAr": "أبيض وأسود"
+    }
+  ]
+}

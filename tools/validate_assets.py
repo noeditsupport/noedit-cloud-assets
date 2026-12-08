@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import struct
 import pathlib
 import re
 import sys
@@ -67,6 +69,107 @@ VALID_CLIP_ANIM_CURVES = {
 }
 MAX_CLIP_ANIM_ITEM_BYTES = 2_048
 
+
+
+
+MAX_FILTER_PREVIEW_BYTES = 12_288
+MAX_FILTER_LUT_BYTES = 131_072
+VALID_FILTER_MODES = {"LUT_3D", "PARAMETRIC"}
+VALID_LUT_DIMENSIONS = {16, 32}
+
+
+def validate_filters_section(repo_root: pathlib.Path) -> list[str]:
+    errs: list[str] = []
+    sec_path = repo_root / "sections" / "filters.json"
+    if not sec_path.exists():
+        return errs
+    data = json.loads(sec_path.read_text(encoding="utf-8"))
+    seen_ids: set[str] = set()
+    samples_dir = repo_root / "tools" / "assets" / "filter_samples"
+    for item in data.get("items", []):
+        item_id = str(item.get("id", "")).strip()
+        if not item_id.startswith("flt_cloud_") or not VALID_ID_REGEX.match(item_id):
+            errs.append(f"[GATE-1] Invalid filter id '{item_id}' (must start with flt_cloud_)")
+        if item_id in seen_ids:
+            errs.append(f"[GATE-1] Duplicate filter id '{item_id}'")
+        seen_ids.add(item_id)
+
+        for field in ("titleEn", "titleAr", "categoryKey", "categoryEn", "categoryAr", "sampleImageId"):
+            if not str(item.get(field, "")).strip():
+                errs.append(f"[GATE-7] Missing {field} for filter {item_id}")
+
+        sample_id = str(item.get("sampleImageId", "")).strip()
+        if sample_id and not (samples_dir / f"{sample_id}.png").exists():
+            errs.append(f"[GATE-8] Missing raw reference sample {sample_id}.png for filter {item_id}")
+
+        preview_rel = str(item.get("previewPath", ""))
+        if not is_safe_rel_path(preview_rel):
+            errs.append(f"[GATE-8] Unsafe previewPath for filter {item_id}")
+        else:
+            pf = repo_root / preview_rel
+            if not pf.exists():
+                errs.append(f"[GATE-8] Missing filter preview {preview_rel}")
+            else:
+                psz = pf.stat().st_size
+                if psz > MAX_FILTER_PREVIEW_BYTES:
+                    errs.append(f"[GATE-4] Filter preview {preview_rel} exceeds {MAX_FILTER_PREVIEW_BYTES} bytes ({psz})")
+                if not is_valid_webp_magic(pf):
+                    errs.append(f"[GATE-3] Filter preview {preview_rel} is not valid WebP")
+
+        mode = str(item.get("mode", "")).upper()
+        if mode not in VALID_FILTER_MODES:
+            errs.append(f"[GATE-1] Invalid filter mode '{mode}' for {item_id}")
+            continue
+
+        if mode == "LUT_3D":
+            dim = int(item.get("lutDimension", 0))
+            if dim not in VALID_LUT_DIMENSIONS:
+                errs.append(f"[GATE-5] Invalid lutDimension {dim} for {item_id}")
+            lut_rel = str(item.get("lutPath", ""))
+            if not is_safe_rel_path(lut_rel):
+                errs.append(f"[GATE-1] Unsafe lutPath for filter {item_id}")
+            else:
+                lf = repo_root / lut_rel
+                if not lf.exists():
+                    errs.append(f"[GATE-6] Missing LUT file {lut_rel} for {item_id}")
+                else:
+                    lsz = lf.stat().st_size
+                    lhash = sha256_file(lf)
+                    if lsz > MAX_FILTER_LUT_BYTES:
+                        errs.append(f"[GATE-4] LUT {lut_rel} exceeds {MAX_FILTER_LUT_BYTES} bytes ({lsz})")
+                    if int(item.get("lutSizeBytes", -1)) != lsz:
+                        errs.append(f"[GATE-6] lutSizeBytes mismatch for {item_id}")
+                    if item.get("lutSha256") != lhash:
+                        errs.append(f"[GATE-6] lutSha256 mismatch for {item_id}")
+                    hdr = lf.read_bytes()[:24]
+                    if len(hdr) < 24 or hdr[:8] != b"\x89PNG\r\n\x1a\n" or hdr[12:16] != b"IHDR":
+                        errs.append(f"[GATE-3] LUT {lut_rel} is not a valid PNG")
+                    else:
+                        w, h = struct.unpack(">II", hdr[16:24])
+                        if w != dim * dim or h != dim:
+                            errs.append(f"[GATE-5] LUT {lut_rel} dimensions {w}x{h} != {dim*dim}x{dim}")
+        elif mode == "PARAMETRIC":
+            spec = item.get("colorSpec")
+            if not isinstance(spec, dict):
+                errs.append(f"[GATE-5] Missing colorSpec for parametric filter {item_id}")
+            else:
+                bounds = {
+                    "exposure": (-1.5, 1.5), "contrast": (0.5, 1.8), "saturation": (0.0, 2.0),
+                    "temperature": (-1.0, 1.0), "tint": (-1.0, 1.0), "vibrance": (-1.0, 1.0),
+                    "highlights": (-1.0, 1.0), "shadows": (-1.0, 1.0), "fadeLift": (0.0, 0.25),
+                    "vignette": (0.0, 1.0), "grain": (0.0, 0.35),
+                }
+                for k, (lo, hi) in bounds.items():
+                    val = spec.get(k)
+                    if not isinstance(val, (int, float)) or not math.isfinite(val) or not (lo <= val <= hi):
+                        errs.append(f"[GATE-5] Filter {item_id} invalid colorSpec.{k}={val}")
+                for rk in ("shadowsTintRgb", "highlightsTintRgb"):
+                    arr = spec.get(rk)
+                    if not isinstance(arr, list) or len(arr) != 3 or any(
+                        (not isinstance(v, (int, float)) or not math.isfinite(v) or not (-0.5 <= v <= 0.5)) for v in arr
+                    ):
+                        errs.append(f"[GATE-5] Filter {item_id} invalid colorSpec.{rk}={arr}")
+    return errs
 
 
 def validate_clip_animations_section(repo_root: pathlib.Path) -> list[str]:
@@ -185,6 +288,7 @@ def validate() -> int:
     if not CATALOG_PATH.exists():
         errors.append("[GATE-1] Missing root catalog.json")
         errors.extend(validate_clip_animations_section(REPO_ROOT))
+    errors.extend(validate_filters_section(REPO_ROOT))
     return report_and_exit(errors)
 
     try:
@@ -308,6 +412,8 @@ def validate() -> int:
                             errors.append(f"[GATE-5] VFX {item_id} invalid slider range/default for '{pk}'")
                 continue
             if sec_name == "clip_animations":
+                continue
+            if sec_name == "filters":
                 continue
             if sec_name == "animations":
                 item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
