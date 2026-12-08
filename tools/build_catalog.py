@@ -12,7 +12,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog.json"
 SECTIONS_DIR = REPO_ROOT / "sections"
-MANAGED_SECTIONS = ("fonts", "templates", "animations", "vfx")
+MANAGED_SECTIONS = ("fonts", "templates", "animations", "vfx", "clip_animations")
 
 
 def sha256_file(path: pathlib.Path) -> str:

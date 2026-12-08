@@ -60,7 +60,59 @@ VALID_FONT_CATEGORIES = {"ARABIC", "ENGLISH"}
 VALID_BG_SHAPES = {"RECTANGLE", "PILL", "PER_LINE_ROUNDED", "SPEECH_BUBBLE", "RIBBON"}
 VALID_ANIM_ROLES = {"IN", "OUT", "LOOP"}
 VALID_ANIM_CURVES = {"LINEAR", "EASE_OUT_CUBIC", "EASE_OUT_BACK", "SPRING_DAMPED", "BOUNCE", "SINE_WAVE"}
+VALID_CLIP_ANIM_ROLES = {"IN", "OUT", "COMBO"}
+VALID_CLIP_ANIM_CURVES = {
+    "linear", "ease_out_cubic", "ease_in_cubic", "ease_in_out_cubic",
+    "ease_out_expo", "ease_out_back", "ease_out_elastic", "spring_bounce",
+}
+MAX_CLIP_ANIM_ITEM_BYTES = 2_048
 
+
+
+def validate_clip_animations_section(repo_root: pathlib.Path) -> list[str]:
+    errs: list[str] = []
+    sec_path = repo_root / "sections" / "clip_animations.json"
+    if not sec_path.exists():
+        return errs
+    data = json.loads(sec_path.read_text(encoding="utf-8"))
+    seen_ids: set[str] = set()
+    for item in data.get("items", []):
+        item_id = str(item.get("id", "")).strip()
+        if not item_id.startswith("anim_cloud_") or not VALID_ID_REGEX.match(item_id):
+            errs.append(f"[GATE-1] Invalid clip_animation id '{item_id}' (must start with anim_cloud_)")
+        if item_id in seen_ids:
+            errs.append(f"[GATE-1] Duplicate clip_animation id '{item_id}'")
+        seen_ids.add(item_id)
+        item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
+        if item_bytes > MAX_CLIP_ANIM_ITEM_BYTES:
+            errs.append(f"[GATE-4] Clip animation {item_id} exceeds {MAX_CLIP_ANIM_ITEM_BYTES} bytes ({item_bytes})")
+        role = str(item.get("role", "")).upper()
+        if role not in VALID_CLIP_ANIM_ROLES:
+            errs.append(f"[GATE-1] Invalid clip_animation role '{role}' for {item_id}")
+        for field in ("titleEn", "titleAr", "categoryEn", "categoryAr"):
+            if not str(item.get(field, "")).strip():
+                errs.append(f"[GATE-7] Missing {field} for clip_animation {item_id}")
+        spec = item.get("spec")
+        if not isinstance(spec, dict):
+            errs.append(f"[GATE-5] Missing spec for clip_animation {item_id}")
+            continue
+        curve = str(spec.get("curve", "ease_out_cubic")).strip().lower()
+        if curve not in VALID_CLIP_ANIM_CURVES:
+            errs.append(f"[GATE-5] Invalid curve '{curve}' for clip_animation {item_id}")
+        wipe_mode = int(spec.get("wipeMode", 0))
+        if not (0 <= wipe_mode <= 7):
+            errs.append(f"[GATE-5] Invalid wipeMode {wipe_mode} for clip_animation {item_id}")
+        edge_mode = int(spec.get("edgeMode", 0))
+        if not (0 <= edge_mode <= 2):
+            errs.append(f"[GATE-5] Invalid edgeMode {edge_mode} for clip_animation {item_id}")
+        for af in ("alphaFrom", "alphaTo"):
+            av = float(spec.get(af, 1.0))
+            if not (0.0 <= av <= 1.0):
+                errs.append(f"[GATE-5] Invalid {af}={av} for clip_animation {item_id}")
+        fp = float(spec.get("flashPeak", 0.0))
+        if not (0.0 <= fp <= 0.9):
+            errs.append(f"[GATE-5] Invalid flashPeak={fp} for clip_animation {item_id}")
+    return errs
 
 def sha256_file(path: pathlib.Path) -> str:
     h = hashlib.sha256()
@@ -132,13 +184,15 @@ def validate() -> int:
 
     if not CATALOG_PATH.exists():
         errors.append("[GATE-1] Missing root catalog.json")
-        return report_and_exit(errors)
+        errors.extend(validate_clip_animations_section(REPO_ROOT))
+    return report_and_exit(errors)
 
     try:
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     except Exception as exc:
         errors.append(f"[GATE-1] Invalid JSON in catalog.json: {exc}")
-        return report_and_exit(errors)
+        errors.extend(validate_clip_animations_section(REPO_ROOT))
+    return report_and_exit(errors)
 
     for req_key in ("schemaVersion", "catalogVersion", "minEngineVersion", "cdnBaseUrl", "sections"):
         if req_key not in catalog:
@@ -253,6 +307,8 @@ def validate() -> int:
                         if not (mn < mx and mn <= dv <= mx):
                             errors.append(f"[GATE-5] VFX {item_id} invalid slider range/default for '{pk}'")
                 continue
+            if sec_name == "clip_animations":
+                continue
             if sec_name == "animations":
                 item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
                 if item_bytes > MAX_ANIMATION_ITEM_BYTES:
@@ -339,6 +395,7 @@ def validate() -> int:
                 except Exception as exc:
                     errors.append(f"[GATE-5] Failed parsing template payload {payload_rel}: {exc}")
 
+    errors.extend(validate_clip_animations_section(REPO_ROOT))
     return report_and_exit(errors)
 
 
