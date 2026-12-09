@@ -513,7 +513,10 @@ def validate() -> int:
 
 MAX_TRANSITION_SHADER_BYTES = 16_384
 MAX_TRANSITION_SHADER_LINES = 400
-MAX_TRANSITION_PREVIEW_BYTES = 25_600
+MAX_TRANSITION_PREVIEW_BYTES = 30_720
+EXPECTED_TRANSITION_PREVIEW_FRAMES = 24
+EXPECTED_TRANSITION_PREVIEW_DURATION_MS = 2000
+MAX_TRANSITION_DURATION_MS = 5000
 REQUIRED_TRANSITION_GLSL_TOKENS = ("precision", "uTexA", "uTexB", "uProgress", "vUv", "void main", "gl_FragColor")
 FORBIDDEN_TRANSITION_GLSL_TOKENS = (
     "#version", "#extension", "#pragma", "discard", "dFdx", "dFdy", "fwidth",
@@ -559,6 +562,31 @@ def validate_transition_glsl(source: str, item_id: str) -> list[str]:
     return errs
 
 
+
+def inspect_animated_webp(webp_path: pathlib.Path) -> tuple[int, int]:
+    data = webp_path.read_bytes()
+    if len(data) < 12 or data[0:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return (0, 0)
+    pos = 12
+    frames = 0
+    total_ms = 0
+    n = len(data)
+    while pos + 8 <= n:
+        fourcc = data[pos:pos + 4]
+        chunk_sz = int.from_bytes(data[pos + 4:pos + 8], "little")
+        payload_start = pos + 8
+        if fourcc == b"ANMF" and chunk_sz >= 16:
+            dur = (
+                data[payload_start + 12]
+                | (data[payload_start + 13] << 8)
+                | (data[payload_start + 14] << 16)
+            )
+            frames += 1
+            total_ms += dur
+        pos = payload_start + chunk_sz + (chunk_sz & 1)
+    return (frames, total_ms)
+
+
 def validate_transitions_section(repo_root: pathlib.Path) -> list[str]:
     errs: list[str] = []
     sec_path = repo_root / "sections" / "transitions.json"
@@ -599,11 +627,26 @@ def validate_transitions_section(repo_root: pathlib.Path) -> list[str]:
             pr_size = preview_file.stat().st_size
             pr_hash = sha256_file(preview_file)
             if pr_size > MAX_TRANSITION_PREVIEW_BYTES:
-                errs.append(f"[GATE-4] Transition preview {preview_rel} exceeds 25KB ({pr_size} bytes)")
+                errs.append(f"[GATE-4] Transition preview {preview_rel} exceeds 30KB ({pr_size} bytes)")
             if int(item.get("previewSizeBytes", -1)) != pr_size:
                 errs.append(f"[GATE-6] previewSizeBytes mismatch for transition {item_id}")
             if item.get("previewSha256") != pr_hash:
                 errs.append(f"[GATE-6] previewSha256 mismatch for transition {item_id}")
+            frames, total_ms = inspect_animated_webp(preview_file)
+            if frames < 12 or frames > EXPECTED_TRANSITION_PREVIEW_FRAMES or total_ms != EXPECTED_TRANSITION_PREVIEW_DURATION_MS:
+                errs.append(
+                    f"[GATE-8] Transition preview {preview_rel} invalid animation timing: "
+                    f"frames={frames} (expected 12..{EXPECTED_TRANSITION_PREVIEW_FRAMES}), "
+                    f"duration={total_ms}ms (expected {EXPECTED_TRANSITION_PREVIEW_DURATION_MS}ms)"
+                )
+        min_dur = int(item.get("minDurationMs", 0))
+        def_dur = int(item.get("defaultDurationMs", 0))
+        max_dur = int(item.get("maxDurationMs", 0))
+        if not (100 <= min_dur <= def_dur <= max_dur <= MAX_TRANSITION_DURATION_MS):
+            errs.append(
+                f"[GATE-5] Invalid duration bounds for transition {item_id}: "
+                f"min={min_dur}, default={def_dur}, max={max_dur}"
+            )
             raw_hdr = preview_file.read_bytes()[:64]
             if not (raw_hdr[:4] == b"RIFF" and raw_hdr[8:12] == b"WEBP" and b"ANIM" in raw_hdr):
                 errs.append(f"[GATE-3] Transition preview {preview_rel} is not a valid Animated WebP")

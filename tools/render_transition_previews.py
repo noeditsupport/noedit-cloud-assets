@@ -27,7 +27,7 @@ PREVIEWS_DIR = REPO_ROOT / "assets" / "transitions" / "previews"
 SECTION_PATH = REPO_ROOT / "sections" / "transitions.json"
 
 SIZE = 128
-MAX_WEBP_BYTES = 25_600
+MAX_WEBP_BYTES = 30_720  # 30 KB
 
 TRANSITIONS: list[dict[str, Any]] = [
     # 1. Camera (3)
@@ -547,8 +547,116 @@ def render_pixel(
     return mix3(sample(img_a, u, v), sample(img_b, u, v), p)
 
 
+TRANSITION_SAMPLE_PAIRS: dict[str, tuple[str, str]] = {
+    "trn_cloud_whip_zoom_in": ("filter_golden_hour", "filter_cold_atmosphere"),
+    "trn_cloud_barrel_roll": ("filter_teal_orange", "filter_vibrant_pop"),
+    "trn_cloud_camera_shake_cut": ("filter_danger", "filter_cool_matte"),
+    "trn_cloud_anamorphic_flare": ("filter_vintage_film", "filter_old_cinema"),
+    "trn_cloud_film_burn_warm": ("filter_sepia_nostalgia", "filter_bright_summer"),
+    "trn_cloud_strobe_flash": ("filter_technicolor_2strip", "filter_dramatic_bw"),
+    "trn_cloud_cyber_slice": ("filter_cyberpunk", "filter_teal_orange"),
+    "trn_cloud_vhs_tracking": ("filter_vintage_90s", "filter_bleach_bypass"),
+    "trn_cloud_pixel_shatter": ("filter_mystery", "filter_vibrant_pop"),
+    "trn_cloud_circle_iris": ("filter_bright_summer", "filter_nordic_emerald"),
+    "trn_cloud_diamond_wipe": ("filter_comfort", "filter_isolation"),
+    "trn_cloud_curtain_split": ("filter_kodak_portra", "filter_cold_atmosphere"),
+    "trn_cloud_directional_whip_blur": ("filter_kodak_portra", "filter_vibrant_pop"),
+    "trn_cloud_swirl_vortex": ("filter_nordic_emerald", "filter_cyberpunk"),
+    "trn_cloud_dreamy_bokeh": ("filter_golden_hour", "filter_vintage_film"),
+}
+
+FRAME_DURATIONS_MS: list[int] = [83] * 16 + [84] * 8  # Exact 2000ms (24 frames @ 12 fps)
+
+
+def load_sample_png_rgb(png_path: pathlib.Path, tmp_dir: pathlib.Path) -> list[tuple[float, float, float]]:
+    if not png_path.exists():
+        raise FileNotFoundError(f"Missing transition sample photo: {png_path}")
+    ppm_path = tmp_dir / f"{png_path.stem}.ppm"
+    subprocess.run(
+        [
+            "convert",
+            str(png_path),
+            "-filter", "Lanczos",
+            "-resize", f"{SIZE}x{SIZE}^",
+            "-gravity", "center",
+            "-extent", f"{SIZE}x{SIZE}",
+            "-depth", "8",
+            f"ppm:{ppm_path}",
+        ],
+        check=True,
+    )
+    raw = ppm_path.read_bytes()
+    idx = 0
+    tokens: list[bytes] = []
+    n = len(raw)
+    while len(tokens) < 4 and idx < n:
+        while idx < n and raw[idx] in b" \t\r\n":
+            idx += 1
+        if idx < n and raw[idx] == ord("#"):
+            while idx < n and raw[idx] != ord("\n"):
+                idx += 1
+            continue
+        start = idx
+        while idx < n and raw[idx] not in b" \t\r\n":
+            idx += 1
+        tokens.append(raw[start:idx])
+    if len(tokens) < 4 or tokens[0] != b"P6":
+        raise ValueError(f"Unexpected PPM header in {ppm_path}")
+    idx += 1
+    payload = raw[idx:]
+    expected = SIZE * SIZE * 3
+    if len(payload) < expected:
+        raise ValueError(f"Truncated PPM payload in {ppm_path}: {len(payload)} < {expected}")
+    inv = 1.0 / 255.0
+    return [
+        (payload[i] * inv, payload[i + 1] * inv, payload[i + 2] * inv)
+        for i in range(0, expected, 3)
+    ]
+
+
+def enforce_exact_webp_frame_durations(webp_path: pathlib.Path, durations_ms: list[int]) -> None:
+    target_total_ms = sum(durations_ms)
+    data = bytearray(webp_path.read_bytes())
+    if len(data) < 12 or data[0:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError(f"Not a valid RIFF/WEBP file: {webp_path}")
+    pos = 12
+    anmf_offsets: list[int] = []
+    anmf_durs: list[int] = []
+    n = len(data)
+    while pos + 8 <= n:
+        fourcc = bytes(data[pos:pos + 4])
+        chunk_sz = int.from_bytes(data[pos + 4:pos + 8], "little")
+        payload_start = pos + 8
+        if fourcc == b"ANMF" and chunk_sz >= 16:
+            dur = (
+                data[payload_start + 12]
+                | (data[payload_start + 13] << 8)
+                | (data[payload_start + 14] << 16)
+            )
+            anmf_offsets.append(payload_start + 12)
+            anmf_durs.append(dur)
+        pos = payload_start + chunk_sz + (chunk_sz & 1)
+    if len(anmf_offsets) < 12:
+        raise RuntimeError(f"Too few ANMF frames in {webp_path}: {len(anmf_offsets)}")
+    if len(anmf_offsets) == len(durations_ms):
+        for off, dur in zip(anmf_offsets, durations_ms):
+            data[off] = dur & 0xFF
+            data[off + 1] = (dur >> 8) & 0xFF
+            data[off + 2] = (dur >> 16) & 0xFF
+    else:
+        total = sum(anmf_durs)
+        delta = target_total_ms - total
+        if delta != 0:
+            last_dur = max(1, anmf_durs[-1] + delta)
+            off = anmf_offsets[-1]
+            data[off] = last_dur & 0xFF
+            data[off + 1] = (last_dur >> 8) & 0xFF
+            data[off + 2] = (last_dur >> 16) & 0xFF
+    webp_path.write_bytes(bytes(data))
+
+
 def encode_animated_webp(frames_dir: pathlib.Path, out_webp: pathlib.Path) -> int:
-    for q in (68, 56, 44, 34, 24, 16, 10):
+    for q in (74, 68, 62, 56, 48, 40, 32, 24, 16):
         subprocess.run(
             [
                 "ffmpeg",
@@ -575,61 +683,80 @@ def encode_animated_webp(frames_dir: pathlib.Path, out_webp: pathlib.Path) -> in
             ],
             check=True,
         )
+        enforce_exact_webp_frame_durations(out_webp, FRAME_DURATIONS_MS)
         sz = out_webp.stat().st_size
         if sz <= MAX_WEBP_BYTES:
             return sz
-    raise RuntimeError(f"Preview {out_webp.name} exceeded {MAX_WEBP_BYTES} bytes even at q=28 ({out_webp.stat().st_size})")
+    raise RuntimeError(f"Preview {out_webp.name} exceeded {MAX_WEBP_BYTES} bytes ({out_webp.stat().st_size})")
 
 
 def main() -> int:
     SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
     PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
 
-    img_a = generate_sample_clip_a()
-    img_b = generate_sample_clip_b()
-
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = pathlib.Path(tmp)
-        ppm_a = tmp_path / "clip_a.ppm"
-        ppm_b = tmp_path / "clip_b.ppm"
-        write_ppm(ppm_a, img_a)
-        write_ppm(ppm_b, img_b)
-        subprocess.run(["convert", str(ppm_a), str(SAMPLES_DIR / "clip_a.png")], check=True)
-        subprocess.run(["convert", str(ppm_b), str(SAMPLES_DIR / "clip_b.png")], check=True)
+        sample_cache: dict[str, list[tuple[float, float, float]]] = {}
+
+        def get_sample(stem: str) -> list[tuple[float, float, float]]:
+            if stem not in sample_cache:
+                sample_cache[stem] = load_sample_png_rgb(SAMPLES_DIR / f"{stem}.png", tmp_path)
+            return sample_cache[stem]
 
         manifest_items: list[dict[str, Any]] = []
-        # 18-frame schedule: 2 hold A, 12 transition 0..1, 2 hold B, 2 return dissolve B->A
+        # Exact 24-frame (2.000s @ 12fps) schedule:
+        #   0..2  (3 frames, 0.25s): hold Clip A (p=0.0)
+        #   3..16 (14 frames, 1.17s): smoothstep transition A -> B
+        #   17..20 (4 frames, 0.33s): hold Clip B (p=1.0)
+        #   21..23 (3 frames, 0.25s): seamless return dissolve B -> A
         for idx, trn in enumerate(TRANSITIONS, start=1):
             tid = trn["id"]
             shader_file = SHADERS_DIR / f"{tid}.glsl"
             if not shader_file.exists():
                 raise FileNotFoundError(f"Missing transition shader: {shader_file}")
 
+            sample_a_name, sample_b_name = TRANSITION_SAMPLE_PAIRS.get(
+                tid, ("filter_golden_hour", "filter_cold_atmosphere")
+            )
+            img_a = get_sample(sample_a_name)
+            img_b = get_sample(sample_b_name)
+
             fdir = tmp_path / tid
             fdir.mkdir(parents=True, exist_ok=True)
 
-            for f_idx in range(18):
+            def tag_hold_frame(base_img: list[tuple[float, float, float]], salt: int) -> list[tuple[float, float, float]]:
+                out = list(base_img)
+                r0, g0, b0 = out[0]
+                delta = (salt % 5) * (2.0 / 255.0)
+                out[0] = (clamp(r0 + delta if r0 < 0.5 else r0 - delta), g0, b0)
+                return out
+
+            for f_idx in range(24):
                 frame_pixels: list[tuple[float, float, float]] = []
-                if f_idx < 2:
+                if f_idx < 3:
                     frame_pixels = img_a
-                elif f_idx < 14:
-                    p = (f_idx - 2) / 11.0
+                elif f_idx < 17:
+                    raw_t = (f_idx - 2) / 15.0
+                    p = smoothstep(0.0, 1.0, raw_t)
                     for y in range(SIZE):
                         v = y / (SIZE - 1)
                         for x in range(SIZE):
                             u = x / (SIZE - 1)
                             frame_pixels.append(render_pixel(tid, u, v, p, img_a, img_b))
-                elif f_idx < 16:
+                elif f_idx < 21:
                     frame_pixels = img_b
                 else:
-                    ret_t = (f_idx - 15) / 3.0
+                    ret_t = (f_idx - 20) / 4.0
                     for px_a, px_b in zip(img_a, img_b):
                         frame_pixels.append(mix3(px_b, px_a, ret_t))
                 write_ppm(fdir / f"frame_{f_idx:02d}.ppm", frame_pixels)
 
             out_webp = PREVIEWS_DIR / f"{tid}.webp"
             webp_size = encode_animated_webp(fdir, out_webp)
-            print(f"  [{idx:02d}/15] {tid}: shader={shader_file.stat().st_size}B, preview={webp_size}B")
+            print(
+                f"  [{idx:02d}/15] {tid} ({sample_a_name} -> {sample_b_name}): "
+                f"shader={shader_file.stat().st_size}B, preview={webp_size}B"
+            )
 
             manifest_items.append(
                 {
@@ -647,7 +774,7 @@ def main() -> int:
                     "previewSizeBytes": webp_size,
                     "defaultDurationMs": trn["defaultDurationMs"],
                     "minDurationMs": 100,
-                    "maxDurationMs": 2000,
+                    "maxDurationMs": 5000,
                     "audioCurve": trn["audioCurve"],
                     "defaultIntensity": 1.0,
                     "defaultDirection": 1.0,
@@ -661,12 +788,12 @@ def main() -> int:
     section_data = {
         "section": "transitions",
         "schemaVersion": 1,
-        "version": 1,
+        "version": 2,
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "items": manifest_items,
     }
     SECTION_PATH.write_text(json.dumps(section_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"OK: Generated {len(manifest_items)} Animated WebP previews and {SECTION_PATH.name}.")
+    print(f"OK: Generated {len(manifest_items)} Animated WebP previews (2.000s / 24f) and {SECTION_PATH.name}.")
     return 0
 
 
