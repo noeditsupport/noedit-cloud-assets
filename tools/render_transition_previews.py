@@ -557,10 +557,10 @@ TRANSITION_SAMPLE_PAIRS: dict[str, tuple[str, str]] = {
     "trn_cloud_cyber_slice": ("filter_cyberpunk", "filter_teal_orange"),
     "trn_cloud_vhs_tracking": ("filter_vintage_90s", "filter_bleach_bypass"),
     "trn_cloud_pixel_shatter": ("filter_mystery", "filter_vibrant_pop"),
-    "trn_cloud_circle_iris": ("filter_bright_summer", "filter_nordic_emerald"),
-    "trn_cloud_diamond_wipe": ("filter_comfort", "filter_isolation"),
+    "trn_cloud_diagonal_slash": ("filter_bright_summer", "filter_nordic_emerald"),
+    "trn_cloud_diamond_iris": ("filter_comfort", "filter_isolation"),
     "trn_cloud_curtain_split": ("filter_kodak_portra", "filter_cold_atmosphere"),
-    "trn_cloud_directional_whip_blur": ("filter_kodak_portra", "filter_vibrant_pop"),
+    "trn_cloud_directional_blur_h": ("filter_kodak_portra", "filter_vibrant_pop"),
     "trn_cloud_swirl_vortex": ("filter_nordic_emerald", "filter_cyberpunk"),
     "trn_cloud_dreamy_bokeh": ("filter_golden_hour", "filter_vintage_film"),
 }
