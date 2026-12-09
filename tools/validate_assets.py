@@ -288,6 +288,7 @@ def validate() -> int:
     if not CATALOG_PATH.exists():
         errors.append("[GATE-1] Missing root catalog.json")
         errors.extend(validate_clip_animations_section(REPO_ROOT))
+    errors.extend(validate_transitions_section(REPO_ROOT))
     errors.extend(validate_filters_section(REPO_ROOT))
     return report_and_exit(errors)
 
@@ -296,6 +297,7 @@ def validate() -> int:
     except Exception as exc:
         errors.append(f"[GATE-1] Invalid JSON in catalog.json: {exc}")
         errors.extend(validate_clip_animations_section(REPO_ROOT))
+    errors.extend(validate_transitions_section(REPO_ROOT))
     return report_and_exit(errors)
 
     for req_key in ("schemaVersion", "catalogVersion", "minEngineVersion", "cdnBaseUrl", "sections"):
@@ -415,6 +417,8 @@ def validate() -> int:
                 continue
             if sec_name == "filters":
                 continue
+            if sec_name == "transitions":
+                continue
             if sec_name == "animations":
                 item_bytes = len(json.dumps(item, ensure_ascii=False).encode("utf-8"))
                 if item_bytes > MAX_ANIMATION_ITEM_BYTES:
@@ -502,7 +506,108 @@ def validate() -> int:
                     errors.append(f"[GATE-5] Failed parsing template payload {payload_rel}: {exc}")
 
     errors.extend(validate_clip_animations_section(REPO_ROOT))
+    errors.extend(validate_transitions_section(REPO_ROOT))
     return report_and_exit(errors)
+
+
+
+MAX_TRANSITION_SHADER_BYTES = 16_384
+MAX_TRANSITION_SHADER_LINES = 400
+MAX_TRANSITION_PREVIEW_BYTES = 25_600
+REQUIRED_TRANSITION_GLSL_TOKENS = ("precision", "uTexA", "uTexB", "uProgress", "vUv", "void main", "gl_FragColor")
+FORBIDDEN_TRANSITION_GLSL_TOKENS = (
+    "#version", "#extension", "#pragma", "discard", "dFdx", "dFdy", "fwidth",
+    "texture2DLod", "texture2DProjLod", "texture2DGrad", "gl_FragDepth", "samplerExternalOES",
+)
+VALID_TRANSITION_AUDIO_CURVES = {"EQUAL_POWER", "DIP_TO_SILENCE"}
+WHILE_DO_RE = re.compile(r"\b(while|do)\b")
+COMMENT_BLOCK_RE = re.compile(r"/\*[\s\S]*?\*/")
+COMMENT_LINE_RE = re.compile(r"//.*")
+
+
+def validate_transition_glsl(source: str, item_id: str) -> list[str]:
+    errs: list[str] = []
+    trimmed = source.strip()
+    if not trimmed:
+        return [f"[GATE-5] Transition {item_id} shader is empty"]
+    raw_bytes = len(trimmed.encode("utf-8"))
+    if raw_bytes > MAX_TRANSITION_SHADER_BYTES:
+        errs.append(f"[GATE-4] Transition {item_id} shader exceeds 16KB ({raw_bytes} bytes)")
+    lines = trimmed.count("\n") + 1
+    if lines > MAX_TRANSITION_SHADER_LINES:
+        errs.append(f"[GATE-4] Transition {item_id} shader exceeds {MAX_TRANSITION_SHADER_LINES} lines ({lines})")
+    stripped = COMMENT_LINE_RE.sub("", COMMENT_BLOCK_RE.sub(" ", trimmed))
+    for tok in FORBIDDEN_TRANSITION_GLSL_TOKENS:
+        if tok in stripped:
+            errs.append(f"[GATE-5] Transition {item_id} shader contains forbidden token '{tok}'")
+    if WHILE_DO_RE.search(stripped):
+        errs.append(f"[GATE-5] Transition {item_id} shader contains forbidden while/do loop")
+    for req in REQUIRED_TRANSITION_GLSL_TOKENS:
+        if req not in stripped:
+            errs.append(f"[GATE-5] Transition {item_id} shader missing required symbol '{req}'")
+    tex_calls = len(TEX2D_RE.findall(stripped))
+    if tex_calls > 24:
+        errs.append(f"[GATE-5] Transition {item_id} shader exceeds 24 texture2D calls ({tex_calls})")
+    for_matches = list(FOR_HEADER_RE.finditer(stripped))
+    if len(for_matches) > 3:
+        errs.append(f"[GATE-5] Transition {item_id} shader exceeds 3 for loops ({len(for_matches)})")
+    for fm in for_matches:
+        cond = fm.group(2)
+        bm = LOOP_BOUND_RE.search(cond)
+        if not bm or int(bm.group(1)) > 32:
+            errs.append(f"[GATE-5] Transition {item_id} shader has unbounded/excessive for loop: {cond}")
+    return errs
+
+
+def validate_transitions_section(repo_root: pathlib.Path) -> list[str]:
+    errs: list[str] = []
+    sec_path = repo_root / "sections" / "transitions.json"
+    if not sec_path.exists():
+        return errs
+    data = json.loads(sec_path.read_text(encoding="utf-8"))
+    items = data.get("items", [])
+    seen_ids: set[str] = set()
+    for item in items:
+        item_id = str(item.get("id", "")).strip()
+        if not item_id or not VALID_ID_REGEX.match(item_id) or not item_id.startswith("trn_cloud_"):
+            errs.append(f"[GATE-1] Invalid transition id '{item_id}'")
+            continue
+        if item_id in seen_ids:
+            errs.append(f"[GATE-1] Duplicate transition id '{item_id}'")
+        seen_ids.add(item_id)
+        if not str(item.get("titleAr", "")).strip() or not str(item.get("titleEn", "")).strip():
+            errs.append(f"[GATE-7] Missing titleAr/titleEn for transition {item_id}")
+        if str(item.get("audioCurve", "")) not in VALID_TRANSITION_AUDIO_CURVES:
+            errs.append(f"[GATE-5] Invalid audioCurve for transition {item_id}")
+        shader_rel = str(item.get("shaderPath", ""))
+        shader_file = repo_root / shader_rel
+        if not shader_rel or not shader_file.exists():
+            errs.append(f"[GATE-6] Missing shader file '{shader_rel}' for transition {item_id}")
+        else:
+            s_size = shader_file.stat().st_size
+            s_hash = sha256_file(shader_file)
+            if int(item.get("shaderSizeBytes", -1)) != s_size:
+                errs.append(f"[GATE-6] shaderSizeBytes mismatch for transition {item_id}")
+            if item.get("shaderSha256") != s_hash:
+                errs.append(f"[GATE-6] shaderSha256 mismatch for transition {item_id}")
+            errs.extend(validate_transition_glsl(shader_file.read_text(encoding="utf-8"), item_id))
+        preview_rel = str(item.get("previewPath", ""))
+        preview_file = repo_root / preview_rel
+        if not preview_rel or not preview_file.exists():
+            errs.append(f"[GATE-8] Missing preview file '{preview_rel}' for transition {item_id}")
+        else:
+            pr_size = preview_file.stat().st_size
+            pr_hash = sha256_file(preview_file)
+            if pr_size > MAX_TRANSITION_PREVIEW_BYTES:
+                errs.append(f"[GATE-4] Transition preview {preview_rel} exceeds 25KB ({pr_size} bytes)")
+            if int(item.get("previewSizeBytes", -1)) != pr_size:
+                errs.append(f"[GATE-6] previewSizeBytes mismatch for transition {item_id}")
+            if item.get("previewSha256") != pr_hash:
+                errs.append(f"[GATE-6] previewSha256 mismatch for transition {item_id}")
+            raw_hdr = preview_file.read_bytes()[:64]
+            if not (raw_hdr[:4] == b"RIFF" and raw_hdr[8:12] == b"WEBP" and b"ANIM" in raw_hdr):
+                errs.append(f"[GATE-3] Transition preview {preview_rel} is not a valid Animated WebP")
+    return errs
 
 
 def report_and_exit(errors: list[str]) -> int:

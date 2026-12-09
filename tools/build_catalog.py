@@ -12,7 +12,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog.json"
 SECTIONS_DIR = REPO_ROOT / "sections"
-MANAGED_SECTIONS = ("fonts", "templates", "animations", "vfx", "clip_animations", "filters")
+MANAGED_SECTIONS = ("fonts", "templates", "animations", "vfx", "clip_animations", "filters", "transitions")
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -84,6 +84,8 @@ def build() -> int:
                 preview_file = REPO_ROOT / preview_rel
                 if preview_file.exists():
                     item["previewSizeBytes"] = preview_file.stat().st_size
+                    if "previewSha256" in item:
+                        item["previewSha256"] = sha256_file(preview_file)
                 else:
                     print(f"ERROR: Missing preview file: {preview_rel}", file=sys.stderr)
                     return 1
