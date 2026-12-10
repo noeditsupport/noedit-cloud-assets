@@ -27,7 +27,7 @@ PREVIEWS_DIR = REPO_ROOT / "assets" / "transitions" / "previews"
 SECTION_PATH = REPO_ROOT / "sections" / "transitions.json"
 
 SIZE = 128
-MAX_WEBP_BYTES = 30_720  # 30 KB
+MAX_WEBP_BYTES = 46_080  # 45 KB
 
 TRANSITIONS: list[dict[str, Any]] = [
     # 1. Camera (3)
@@ -656,7 +656,7 @@ def enforce_exact_webp_frame_durations(webp_path: pathlib.Path, durations_ms: li
 
 
 def encode_animated_webp(frames_dir: pathlib.Path, out_webp: pathlib.Path) -> int:
-    for q in (74, 68, 62, 56, 48, 40, 32, 24, 16):
+    for q in (80, 76, 72, 66, 60, 52, 46, 38, 32, 26):
         subprocess.run(
             [
                 "ffmpeg",

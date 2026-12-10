@@ -1,6 +1,6 @@
 {
   "section": "vfx",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "vfx_cloud_handheld_cinema",
@@ -49,7 +49,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_handheld_cinema.webp",
-      "previewSizeBytes": 22934,
+      "previewSizeBytes": 44862,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_handheld_cinema.glsl",
       "shaderSizeBytes": 1328,
       "shaderSha256": "6fd337fafc44dad2685c89f7917037b05842705dd6b1b63d8782f7d53d5b672e"
@@ -101,7 +101,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_whip_zoom_pulse.webp",
-      "previewSizeBytes": 24586,
+      "previewSizeBytes": 38056,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_whip_zoom_pulse.glsl",
       "shaderSizeBytes": 1198,
       "shaderSha256": "6aae4ce7a2d250fd26ee4c96bba69414b28e488cfd672ffa434cdcd4f061c78d"
@@ -153,7 +153,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_dutch_drift.webp",
-      "previewSizeBytes": 22094,
+      "previewSizeBytes": 35568,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_dutch_drift.glsl",
       "shaderSizeBytes": 1239,
       "shaderSha256": "fb249fadcfc3fa13cc326f87a711b6ae1c6e06c76eeaebf957a5e763ed054860"
@@ -205,7 +205,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_datamosh_slice.webp",
-      "previewSizeBytes": 15144,
+      "previewSizeBytes": 41020,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_datamosh_slice.glsl",
       "shaderSizeBytes": 1395,
       "shaderSha256": "b5835e1206cbb8ec5e1d46808f20ed34cc0e9213834bb858cf616d8663f1e903"
@@ -257,7 +257,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_cyber_rgb_drift.webp",
-      "previewSizeBytes": 24276,
+      "previewSizeBytes": 27664,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_cyber_rgb_drift.glsl",
       "shaderSizeBytes": 1235,
       "shaderSha256": "72cea99e499c94fc4c5c28e618b8a4de95da8ecd4b3fbd6034e66e22e629bc1d"
@@ -309,7 +309,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_crt_phosphor_warp.webp",
-      "previewSizeBytes": 22054,
+      "previewSizeBytes": 40412,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_crt_phosphor_warp.glsl",
       "shaderSizeBytes": 1541,
       "shaderSha256": "730b005651c362c76812d80847800c0563d7d7131799aca73c48f0fddaa41def"
@@ -361,7 +361,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_anamorphic_flare.webp",
-      "previewSizeBytes": 23382,
+      "previewSizeBytes": 45234,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_anamorphic_flare.glsl",
       "shaderSizeBytes": 1365,
       "shaderSha256": "728ede61dfa03c6a253768230486396f1a08040baa3bb99efcdf018a84830ea1"
@@ -413,7 +413,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_prism_leak.webp",
-      "previewSizeBytes": 23910,
+      "previewSizeBytes": 44146,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_prism_leak.glsl",
       "shaderSizeBytes": 1291,
       "shaderSha256": "d68cb57414b17f053afca03203da54c29d24944295ad33c2eb22113515dbc6a9"
@@ -465,7 +465,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_dreamy_mist.webp",
-      "previewSizeBytes": 1742,
+      "previewSizeBytes": 10780,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_dreamy_mist.glsl",
       "shaderSizeBytes": 1723,
       "shaderSha256": "87f6dfeb469787f7c04200a1c0c0851f3fc769334989335afef6654d620dde25"
@@ -517,7 +517,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_super8_kodak.webp",
-      "previewSizeBytes": 22656,
+      "previewSizeBytes": 45246,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_super8_kodak.glsl",
       "shaderSizeBytes": 1433,
       "shaderSha256": "118c21c489522052d3204fb1a31e763d9c2fe3d04482a19d34f0d6860b545fb5"
@@ -569,7 +569,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_projector_weave.webp",
-      "previewSizeBytes": 21786,
+      "previewSizeBytes": 43402,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_projector_weave.glsl",
       "shaderSizeBytes": 1305,
       "shaderSha256": "33b121c07c924cc27a196eebc9eda268b813621d3f7e9ad6c5835f7c1f48c289"
@@ -621,7 +621,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_vintage_vignette_burn.webp",
-      "previewSizeBytes": 20192,
+      "previewSizeBytes": 32238,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_vintage_vignette_burn.glsl",
       "shaderSizeBytes": 1257,
       "shaderSha256": "050d728e44b527d8b09502a11b9c07fa5de9898cadbe66cac0eeaffe2a0eaacc"
@@ -673,7 +673,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_liquid_ripple.webp",
-      "previewSizeBytes": 24304,
+      "previewSizeBytes": 44806,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_liquid_ripple.glsl",
       "shaderSizeBytes": 1021,
       "shaderSha256": "a6ee81e1f5d9920f3a8d54840e6e6419c85ee756e6475453aff75d6a78525767"
@@ -725,7 +725,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_fisheye_dome.webp",
-      "previewSizeBytes": 21540,
+      "previewSizeBytes": 39684,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_fisheye_dome.glsl",
       "shaderSizeBytes": 1216,
       "shaderSha256": "addf4d6d19da7c36dd5958f3835b308167d4f541ccc519bda90b2a6aa06993ab"
@@ -777,7 +777,7 @@
       "isFeatured": true,
       "isNew": true,
       "previewPath": "assets/vfx/previews/vfx_cloud_kaleido_pulse.webp",
-      "previewSizeBytes": 24236,
+      "previewSizeBytes": 45760,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_kaleido_pulse.glsl",
       "shaderSizeBytes": 1123,
       "shaderSha256": "b0b187811e8864aa2e7d7d204e625e1e7489ac31bdb73800d909898a15916e73"

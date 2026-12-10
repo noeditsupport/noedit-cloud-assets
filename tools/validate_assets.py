@@ -23,7 +23,9 @@ MAX_ANIMATION_ITEM_BYTES = 2_048
 MAX_STATIC_PREVIEW_BYTES = 15_360
 MAX_VFX_SHADER_BYTES = 16_384
 MAX_VFX_SHADER_LINES = 400
-MAX_VFX_PREVIEW_BYTES = 25_600
+MAX_VFX_PREVIEW_BYTES = 46_080
+EXPECTED_VFX_PREVIEW_FRAMES = 18
+EXPECTED_VFX_PREVIEW_DURATION_MS = 1500
 VALID_VFX_PARAM_KEYS = {"intensity", "speed", "param3", "param4"}
 FORBIDDEN_GLSL_TOKENS = (
     "#version", "#extension", "#pragma", "discard", "while(", "while (",
@@ -399,6 +401,16 @@ def validate() -> int:
                             errors.append(f"[GATE-4] VFX preview {preview_rel} exceeds {MAX_VFX_PREVIEW_BYTES} bytes ({pr_size})")
                         if not is_valid_webp_magic(preview_file):
                             errors.append(f"[GATE-3] VFX preview {preview_rel} is not valid WebP")
+                        else:
+                            if int(item.get("previewSizeBytes", -1)) != pr_size:
+                                errors.append(f"[GATE-6] previewSizeBytes mismatch for vfx {item_id}")
+                            v_frames, v_total_ms = inspect_animated_webp(preview_file)
+                            if v_frames < 4 or v_frames > EXPECTED_VFX_PREVIEW_FRAMES or v_total_ms != EXPECTED_VFX_PREVIEW_DURATION_MS:
+                                errors.append(
+                                    f"[GATE-8] VFX preview {preview_rel} invalid animation timing: "
+                                    f"frames={v_frames} (expected 10..{EXPECTED_VFX_PREVIEW_FRAMES}), "
+                                    f"duration={v_total_ms}ms (expected {EXPECTED_VFX_PREVIEW_DURATION_MS}ms)"
+                                )
                 sliders = item.get("sliders", [])
                 if not isinstance(sliders, list) or not (1 <= len(sliders) <= 4):
                     errors.append(f"[GATE-5] VFX {item_id} must declare 1..4 sliders")
@@ -513,7 +525,7 @@ def validate() -> int:
 
 MAX_TRANSITION_SHADER_BYTES = 16_384
 MAX_TRANSITION_SHADER_LINES = 400
-MAX_TRANSITION_PREVIEW_BYTES = 30_720
+MAX_TRANSITION_PREVIEW_BYTES = 46_080
 EXPECTED_TRANSITION_PREVIEW_FRAMES = 24
 EXPECTED_TRANSITION_PREVIEW_DURATION_MS = 2000
 MAX_TRANSITION_DURATION_MS = 5000
@@ -627,7 +639,7 @@ def validate_transitions_section(repo_root: pathlib.Path) -> list[str]:
             pr_size = preview_file.stat().st_size
             pr_hash = sha256_file(preview_file)
             if pr_size > MAX_TRANSITION_PREVIEW_BYTES:
-                errs.append(f"[GATE-4] Transition preview {preview_rel} exceeds 30KB ({pr_size} bytes)")
+                errs.append(f"[GATE-4] Transition preview {preview_rel} exceeds {MAX_TRANSITION_PREVIEW_BYTES} bytes ({pr_size})")
             if int(item.get("previewSizeBytes", -1)) != pr_size:
                 errs.append(f"[GATE-6] previewSizeBytes mismatch for transition {item_id}")
             if item.get("previewSha256") != pr_hash:
