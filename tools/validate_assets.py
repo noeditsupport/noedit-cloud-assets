@@ -74,7 +74,8 @@ MAX_CLIP_ANIM_ITEM_BYTES = 2_048
 
 
 
-MAX_FILTER_PREVIEW_BYTES = 12_288
+MAX_FILTER_PREVIEW_BYTES = 46_080
+MAX_FILTER_SAMPLE_BYTES = 51_200
 MAX_FILTER_LUT_BYTES = 131_072
 VALID_FILTER_MODES = {"LUT_3D", "PARAMETRIC"}
 VALID_LUT_DIMENSIONS = {16, 32}
@@ -101,8 +102,12 @@ def validate_filters_section(repo_root: pathlib.Path) -> list[str]:
                 errs.append(f"[GATE-7] Missing {field} for filter {item_id}")
 
         sample_id = str(item.get("sampleImageId", "")).strip()
-        if sample_id and not (samples_dir / f"{sample_id}.png").exists():
-            errs.append(f"[GATE-8] Missing raw reference sample {sample_id}.png for filter {item_id}")
+        sample_candidates = [samples_dir / f"{sample_id}{ext}" for ext in (".webp", ".png")]
+        sample_file = next((c for c in sample_candidates if c.exists()), None)
+        if sample_id and sample_file is None:
+            errs.append(f"[GATE-8] Missing raw reference sample {sample_id}.webp/.png for filter {item_id}")
+        elif sample_file is not None and sample_file.stat().st_size > MAX_FILTER_SAMPLE_BYTES:
+            errs.append(f"[GATE-4] Sample {sample_file.name} exceeds {MAX_FILTER_SAMPLE_BYTES} bytes ({sample_file.stat().st_size})")
 
         preview_rel = str(item.get("previewPath", ""))
         if not is_safe_rel_path(preview_rel):
@@ -113,10 +118,15 @@ def validate_filters_section(repo_root: pathlib.Path) -> list[str]:
                 errs.append(f"[GATE-8] Missing filter preview {preview_rel}")
             else:
                 psz = pf.stat().st_size
+                psha = sha256_file(pf)
                 if psz > MAX_FILTER_PREVIEW_BYTES:
                     errs.append(f"[GATE-4] Filter preview {preview_rel} exceeds {MAX_FILTER_PREVIEW_BYTES} bytes ({psz})")
                 if not is_valid_webp_magic(pf):
                     errs.append(f"[GATE-3] Filter preview {preview_rel} is not valid WebP")
+                if int(item.get("previewSizeBytes", -1)) != psz:
+                    errs.append(f"[GATE-6] previewSizeBytes mismatch for {item_id}")
+                if str(item.get("previewSha256", "")).strip() != psha:
+                    errs.append(f"[GATE-6] previewSha256 mismatch for {item_id}")
 
         mode = str(item.get("mode", "")).upper()
         if mode not in VALID_FILTER_MODES:

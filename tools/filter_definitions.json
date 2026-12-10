@@ -9,7 +9,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.78,
-      "sampleImageId": "portrait_natural",
+      "sampleImageId": "calm_portrait_01",
       "isNew": true,
       "sortOrder": 1,
       "tags": [
@@ -29,7 +29,7 @@
       "titleAr": "توهج باريس",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.8,
-      "sampleImageId": "portrait_natural",
+      "sampleImageId": "calm_portrait_02",
       "isNew": true,
       "sortOrder": 2,
       "tags": [
@@ -71,7 +71,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.82,
-      "sampleImageId": "cafe_warm",
+      "sampleImageId": "calm_portrait_03",
       "isNew": true,
       "sortOrder": 3,
       "tags": [
@@ -90,7 +90,7 @@
       "titleAr": "تحريري نقي",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.75,
-      "sampleImageId": "portrait_natural",
+      "sampleImageId": "calm_portrait_04",
       "isNew": true,
       "sortOrder": 4,
       "tags": [
@@ -132,7 +132,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.85,
-      "sampleImageId": "urban_street",
+      "sampleImageId": "cinema_scene_01",
       "isNew": true,
       "sortOrder": 5,
       "tags": [
@@ -153,7 +153,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.84,
-      "sampleImageId": "golden_sunset",
+      "sampleImageId": "nature_beach_05",
       "isNew": true,
       "sortOrder": 6,
       "tags": [
@@ -172,7 +172,7 @@
       "titleAr": "سيان داكن",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.82,
-      "sampleImageId": "urban_street",
+      "sampleImageId": "cinema_scene_02",
       "isNew": true,
       "sortOrder": 7,
       "tags": [
@@ -213,7 +213,7 @@
       "titleAr": "دافئ أنامورفيك",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.8,
-      "sampleImageId": "golden_sunset",
+      "sampleImageId": "cinema_scene_03",
       "isNew": true,
       "sortOrder": 8,
       "tags": [
@@ -255,7 +255,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.82,
-      "sampleImageId": "nature_emerald",
+      "sampleImageId": "nature_beach_01",
       "isNew": true,
       "sortOrder": 9,
       "tags": [
@@ -274,7 +274,7 @@
       "titleAr": "ضباب زمردي",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.78,
-      "sampleImageId": "nature_emerald",
+      "sampleImageId": "nature_beach_02",
       "isNew": true,
       "sortOrder": 10,
       "tags": [
@@ -316,7 +316,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.8,
-      "sampleImageId": "nature_emerald",
+      "sampleImageId": "nature_beach_03",
       "isNew": true,
       "sortOrder": 11,
       "tags": [
@@ -335,7 +335,7 @@
       "titleAr": "كهرمان الخريف",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.82,
-      "sampleImageId": "golden_sunset",
+      "sampleImageId": "nature_beach_04",
       "isNew": true,
       "sortOrder": 12,
       "tags": [
@@ -377,7 +377,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.88,
-      "sampleImageId": "night_neon",
+      "sampleImageId": "night_neon_01",
       "isNew": true,
       "sortOrder": 13,
       "tags": [
@@ -396,7 +396,7 @@
       "titleAr": "نيلي منتصف الليل",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.84,
-      "sampleImageId": "night_neon",
+      "sampleImageId": "night_neon_02",
       "isNew": true,
       "sortOrder": 14,
       "tags": [
@@ -438,7 +438,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.85,
-      "sampleImageId": "night_neon",
+      "sampleImageId": "night_neon_03",
       "isNew": true,
       "sortOrder": 15,
       "tags": [
@@ -457,7 +457,7 @@
       "titleAr": "ليل مخملي",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.8,
-      "sampleImageId": "night_neon",
+      "sampleImageId": "night_neon_04",
       "isNew": true,
       "sortOrder": 16,
       "tags": [
@@ -499,7 +499,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.82,
-      "sampleImageId": "cafe_warm",
+      "sampleImageId": "vintage_classic_01",
       "isNew": true,
       "sortOrder": 17,
       "tags": [
@@ -518,7 +518,7 @@
       "titleAr": "بولارويد 77",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.8,
-      "sampleImageId": "cafe_warm",
+      "sampleImageId": "vintage_classic_02",
       "isNew": true,
       "sortOrder": 18,
       "tags": [
@@ -560,7 +560,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.84,
-      "sampleImageId": "golden_sunset",
+      "sampleImageId": "cinema_scene_01",
       "isNew": true,
       "sortOrder": 19,
       "tags": [
@@ -579,7 +579,7 @@
       "titleAr": "بهتان القهوة",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.78,
-      "sampleImageId": "cafe_warm",
+      "sampleImageId": "calm_portrait_03",
       "isNew": true,
       "sortOrder": 20,
       "tags": [
@@ -621,7 +621,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.9,
-      "sampleImageId": "bw_contrast",
+      "sampleImageId": "cinema_scene_02",
       "isNew": true,
       "sortOrder": 21,
       "tags": [
@@ -640,7 +640,7 @@
       "titleAr": "تراي إكس 400",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.88,
-      "sampleImageId": "bw_contrast",
+      "sampleImageId": "vintage_classic_02",
       "isNew": true,
       "sortOrder": 22,
       "tags": [
@@ -682,7 +682,7 @@
       "mode": "LUT_3D",
       "lutDimension": 16,
       "defaultIntensity": 0.9,
-      "sampleImageId": "urban_street",
+      "sampleImageId": "night_neon_02",
       "isNew": true,
       "sortOrder": 23,
       "tags": [
@@ -701,7 +701,7 @@
       "titleAr": "أحادي مطفي",
       "mode": "PARAMETRIC",
       "defaultIntensity": 0.85,
-      "sampleImageId": "portrait_natural",
+      "sampleImageId": "calm_portrait_01",
       "isNew": true,
       "sortOrder": 24,
       "tags": [

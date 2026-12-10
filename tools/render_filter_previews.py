@@ -24,7 +24,8 @@ SAMPLES_DIR = REPO_ROOT / "tools" / "assets" / "filter_samples"
 LUTS_DIR = REPO_ROOT / "assets" / "filters" / "luts"
 PREVIEWS_DIR = REPO_ROOT / "assets" / "filters" / "previews"
 SECTION_PATH = REPO_ROOT / "sections" / "filters.json"
-MAX_PREVIEW_BYTES = 12_288
+PREVIEW_DIM = 192
+MAX_PREVIEW_BYTES = 46_080
 
 
 def clamp(x: float, lo: float = 0.0, hi: float = 1.0) -> float:
@@ -320,36 +321,54 @@ def apply_parametric(r: float, g: float, b: float, u: float, v: float, spec: dic
     return (clamp(cr), clamp(cg), clamp(cb))
 
 
-def load_sample_128(sample_id: str, cache: dict[str, bytes]) -> bytes:
+def resolve_sample_path(sample_id: str) -> pathlib.Path:
+    for ext in (".webp", ".png", ".jpg", ".jpeg"):
+        cand = SAMPLES_DIR / f"{sample_id}{ext}"
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(f"Missing raw sample image for {sample_id} in {SAMPLES_DIR}")
+
+
+def load_sample_rgb(sample_id: str, cache: dict[str, bytes]) -> bytes:
     if sample_id in cache:
         return cache[sample_id]
-    src = SAMPLES_DIR / f"{sample_id}.png"
-    if not src.exists():
-        raise FileNotFoundError(f"Missing raw sample image: {src}")
+    src = resolve_sample_path(sample_id)
     proc = subprocess.run(
-        ["convert", str(src), "-resize", "128x128!", "-depth", "8", "rgb:-"],
+        [
+            "convert", str(src),
+            "-colorspace", "sRGB",
+            "-filter", "Lanczos",
+            "-resize", f"{PREVIEW_DIM}x{PREVIEW_DIM}^",
+            "-gravity", "center",
+            "-extent", f"{PREVIEW_DIM}x{PREVIEW_DIM}",
+            "-depth", "8", "rgb:-",
+        ],
         check=True,
         capture_output=True,
     )
-    assert len(proc.stdout) == 128 * 128 * 3
+    assert len(proc.stdout) == PREVIEW_DIM * PREVIEW_DIM * 3
     cache[sample_id] = proc.stdout
     return proc.stdout
 
 
-def encode_webp_128(rgb_bytes: bytes, out_path: pathlib.Path) -> int:
+def encode_webp_preview(rgb_bytes: bytes, out_path: pathlib.Path) -> tuple[int, str]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    for quality in (82, 74, 65, 55):
+    for quality in (86, 82, 76, 70, 62):
         subprocess.run(
             [
-                "convert", "-size", "128x128", "-depth", "8", "rgb:-",
-                "-quality", str(quality), "-define", "webp:method=6", str(out_path),
+                "convert", "-size", f"{PREVIEW_DIM}x{PREVIEW_DIM}", "-depth", "8", "rgb:-",
+                "-unsharp", "0x0.4+0.35+0.02",
+                "-strip",
+                "-quality", str(quality),
+                "-define", "webp:method=6",
+                str(out_path),
             ],
             input=rgb_bytes,
             check=True,
         )
         sz = out_path.stat().st_size
         if sz <= MAX_PREVIEW_BYTES:
-            return sz
+            return sz, sha256_file(out_path)
     raise RuntimeError(f"Preview {out_path} still exceeds {MAX_PREVIEW_BYTES} bytes ({out_path.stat().st_size})")
 
 
@@ -363,8 +382,8 @@ def main() -> int:
         mode = item["mode"].upper()
         sample_id = item["sampleImageId"]
         intensity = float(item.get("defaultIntensity", 0.8))
-        raw_rgb = load_sample_128(sample_id, sample_cache)
-        out_rgb = bytearray(128 * 128 * 3)
+        raw_rgb = load_sample_rgb(sample_id, sample_cache)
+        out_rgb = bytearray(PREVIEW_DIM * PREVIEW_DIM * 3)
 
         manifest_entry = {
             "id": fid,
@@ -377,6 +396,7 @@ def main() -> int:
             "defaultIntensity": round(intensity, 3),
             "sampleImageId": sample_id,
             "previewPath": f"assets/filters/previews/{fid}.webp",
+            "previewSha256": "",
             "previewSizeBytes": 0,
             "tags": item.get("tags", []),
             "isNew": bool(item.get("isNew", True)),
@@ -396,9 +416,9 @@ def main() -> int:
             manifest_entry["lutSizeBytes"] = lut_file.stat().st_size
             manifest_entry["lutDimension"] = dim
 
-            for y in range(128):
-                for x in range(128):
-                    idx = (y * 128 + x) * 3
+            for y in range(PREVIEW_DIM):
+                for x in range(PREVIEW_DIM):
+                    idx = (y * PREVIEW_DIM + x) * 3
                     r0, g0, b0 = raw_rgb[idx] / 255.0, raw_rgb[idx + 1] / 255.0, raw_rgb[idx + 2] / 255.0
                     gr, gg, gb = sample_lut_trilinear(r0, g0, b0, dim, table)
                     out_rgb[idx] = int(round(clamp(mix(r0, gr, intensity)) * 255.0))
@@ -407,11 +427,12 @@ def main() -> int:
         elif mode == "PARAMETRIC":
             spec = item["colorSpec"]
             manifest_entry["colorSpec"] = spec
-            for y in range(128):
-                vf = y / 127.0
-                for x in range(128):
-                    uf = x / 127.0
-                    idx = (y * 128 + x) * 3
+            denom = float(PREVIEW_DIM - 1)
+            for y in range(PREVIEW_DIM):
+                vf = y / denom
+                for x in range(PREVIEW_DIM):
+                    uf = x / denom
+                    idx = (y * PREVIEW_DIM + x) * 3
                     r0, g0, b0 = raw_rgb[idx] / 255.0, raw_rgb[idx + 1] / 255.0, raw_rgb[idx + 2] / 255.0
                     gr, gg, gb = apply_parametric(r0, g0, b0, uf, vf, spec)
                     out_rgb[idx] = int(round(clamp(mix(r0, gr, intensity)) * 255.0))
@@ -421,15 +442,16 @@ def main() -> int:
             raise ValueError(f"Unsupported mode {mode} for {fid}")
 
         preview_file = PREVIEWS_DIR / f"{fid}.webp"
-        preview_sz = encode_webp_128(bytes(out_rgb), preview_file)
+        preview_sz, preview_sha = encode_webp_preview(bytes(out_rgb), preview_file)
         manifest_entry["previewSizeBytes"] = preview_sz
+        manifest_entry["previewSha256"] = preview_sha
         section_items.append(manifest_entry)
 
     SECTION_PATH.parent.mkdir(parents=True, exist_ok=True)
     section_doc = {
         "section": "filters",
         "schemaVersion": 1,
-        "version": 1,
+        "version": 2,
         "items": section_items,
     }
     SECTION_PATH.write_text(json.dumps(section_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
