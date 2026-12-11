@@ -1,6 +1,6 @@
 {
   "section": "vfx",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "id": "vfx_cloud_handheld_cinema",
@@ -46,8 +46,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_handheld_cinema.webp",
       "previewSizeBytes": 44862,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_handheld_cinema.glsl",
@@ -98,8 +98,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_whip_zoom_pulse.webp",
       "previewSizeBytes": 38056,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_whip_zoom_pulse.glsl",
@@ -150,8 +150,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_dutch_drift.webp",
       "previewSizeBytes": 35568,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_dutch_drift.glsl",
@@ -202,8 +202,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_datamosh_slice.webp",
       "previewSizeBytes": 41020,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_datamosh_slice.glsl",
@@ -254,8 +254,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_cyber_rgb_drift.webp",
       "previewSizeBytes": 27664,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_cyber_rgb_drift.glsl",
@@ -306,8 +306,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_crt_phosphor_warp.webp",
       "previewSizeBytes": 40412,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_crt_phosphor_warp.glsl",
@@ -358,8 +358,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_anamorphic_flare.webp",
       "previewSizeBytes": 45234,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_anamorphic_flare.glsl",
@@ -410,8 +410,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_prism_leak.webp",
       "previewSizeBytes": 44146,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_prism_leak.glsl",
@@ -462,8 +462,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_dreamy_mist.webp",
       "previewSizeBytes": 10780,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_dreamy_mist.glsl",
@@ -514,8 +514,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_super8_kodak.webp",
       "previewSizeBytes": 45246,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_super8_kodak.glsl",
@@ -566,8 +566,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_projector_weave.webp",
       "previewSizeBytes": 43402,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_projector_weave.glsl",
@@ -618,8 +618,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_vintage_vignette_burn.webp",
       "previewSizeBytes": 32238,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_vintage_vignette_burn.glsl",
@@ -670,8 +670,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_liquid_ripple.webp",
       "previewSizeBytes": 44806,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_liquid_ripple.glsl",
@@ -722,8 +722,8 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_fisheye_dome.webp",
       "previewSizeBytes": 39684,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_fisheye_dome.glsl",
@@ -774,13 +774,1573 @@
       "minEngineVersion": 1,
       "shaderContractVersion": 1,
       "isPro": false,
-      "isFeatured": true,
-      "isNew": true,
+      "isFeatured": false,
+      "isNew": false,
       "previewPath": "assets/vfx/previews/vfx_cloud_kaleido_pulse.webp",
       "previewSizeBytes": 45760,
       "shaderPath": "assets/vfx/shaders/vfx_cloud_kaleido_pulse.glsl",
       "shaderSizeBytes": 1123,
       "shaderSha256": "b0b187811e8864aa2e7d7d204e625e1e7489ac31bdb73800d909898a15916e73"
+    },
+    {
+      "id": "vfx_cloud_cam_orbit_float",
+      "category": "camera",
+      "categoryTitleEn": "Camera",
+      "categoryTitleAr": "كاميرا",
+      "titleEn": "Orbit Float",
+      "titleAr": "دوران كاميرا عائم",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Tilt",
+          "labelAr": "الميل",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Breathing",
+          "labelAr": "التنفس",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_cam_orbit_float.webp",
+      "previewSizeBytes": 43434,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_cam_orbit_float.glsl",
+      "shaderSizeBytes": 1187,
+      "shaderSha256": "49be0f71cb98783f9c4cb7bc829f7b43f80a235373fe3b8ea34360bbb748d873"
+    },
+    {
+      "id": "vfx_cloud_cam_bass_kick",
+      "category": "camera",
+      "categoryTitleEn": "Camera",
+      "categoryTitleAr": "كاميرا",
+      "titleEn": "Bass Kick Zoom",
+      "titleAr": "صدمة باس إيقاعية",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Chroma",
+          "labelAr": "التشتت",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Jitter",
+          "labelAr": "الارتداد",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_cam_bass_kick.webp",
+      "previewSizeBytes": 44094,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_cam_bass_kick.glsl",
+      "shaderSizeBytes": 1227,
+      "shaderSha256": "135b8886720930a7eda32fac55368d5abb4e916247f6ac6b89227138724a4079"
+    },
+    {
+      "id": "vfx_cloud_cam_vertigo_roll",
+      "category": "camera",
+      "categoryTitleEn": "Camera",
+      "categoryTitleAr": "كاميرا",
+      "titleEn": "Vertigo Roll",
+      "titleAr": "إمالة دوّارة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Roll Angle",
+          "labelAr": "زاوية الميل",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Vignette",
+          "labelAr": "التعتيم",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_cam_vertigo_roll.webp",
+      "previewSizeBytes": 35690,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_cam_vertigo_roll.glsl",
+      "shaderSizeBytes": 1212,
+      "shaderSha256": "77798edf97309b62ea50010000d5f6b05fbc96239860ccf5c9a4bd53cb59dc19"
+    },
+    {
+      "id": "vfx_cloud_glitch_scan_tear",
+      "category": "glitch",
+      "categoryTitleEn": "Glitch",
+      "categoryTitleAr": "تشويش",
+      "titleEn": "Scanline Tear",
+      "titleAr": "تمزق خطوط المسح",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Density",
+          "labelAr": "الكثافة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Scanlines",
+          "labelAr": "الخطوط",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_glitch_scan_tear.webp",
+      "previewSizeBytes": 43308,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_glitch_scan_tear.glsl",
+      "shaderSizeBytes": 1429,
+      "shaderSha256": "fb176f180302e47ebde06ba14d2536a0192be7d5511900054833e4132413f3a1"
+    },
+    {
+      "id": "vfx_cloud_glitch_signal_drop",
+      "category": "glitch",
+      "categoryTitleEn": "Glitch",
+      "categoryTitleAr": "تشويش",
+      "titleEn": "Signal Drop",
+      "titleAr": "انقطاع إشارة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "RGB Split",
+          "labelAr": "انفصال الألوان",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Static",
+          "labelAr": "التشويش",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_glitch_signal_drop.webp",
+      "previewSizeBytes": 38768,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_glitch_signal_drop.glsl",
+      "shaderSizeBytes": 1402,
+      "shaderSha256": "ffc23c8d483cd6886813151bf2d30c9704394f599772f6b6e5ace33062e9cfe9"
+    },
+    {
+      "id": "vfx_cloud_glitch_pixel_mosaic",
+      "category": "glitch",
+      "categoryTitleEn": "Glitch",
+      "categoryTitleAr": "تشويش",
+      "titleEn": "Pixel Glitch",
+      "titleAr": "بكسلة رقمية",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Block Size",
+          "labelAr": "حجم الكتل",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Chroma",
+          "labelAr": "التشتت",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_glitch_pixel_mosaic.webp",
+      "previewSizeBytes": 21878,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_glitch_pixel_mosaic.glsl",
+      "shaderSizeBytes": 1276,
+      "shaderSha256": "d5aae9587c515bd7180f83fe853ba5a29ef91085fa22ccd7b4bfe4d2af976478"
+    },
+    {
+      "id": "vfx_cloud_light_golden_leak",
+      "category": "light",
+      "categoryTitleEn": "Light",
+      "categoryTitleAr": "إضاءة",
+      "titleEn": "Golden Leak",
+      "titleAr": "تسرب ذهبي دافئ",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Spread",
+          "labelAr": "الانتشار",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Warmth",
+          "labelAr": "الدفء",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_light_golden_leak.webp",
+      "previewSizeBytes": 34580,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_light_golden_leak.glsl",
+      "shaderSizeBytes": 1254,
+      "shaderSha256": "73f2058d1a8bca603cccb36e023806279e6d3363c4fdc0e57dfaa6a2bea9d0eb"
+    },
+    {
+      "id": "vfx_cloud_light_halation_glow",
+      "category": "light",
+      "categoryTitleEn": "Light",
+      "categoryTitleAr": "إضاءة",
+      "titleEn": "Halation Glow",
+      "titleAr": "هالة توهج سينمائية",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Radius",
+          "labelAr": "نصف القطر",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Threshold",
+          "labelAr": "العتبة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_light_halation_glow.webp",
+      "previewSizeBytes": 45574,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_light_halation_glow.glsl",
+      "shaderSizeBytes": 2284,
+      "shaderSha256": "3efc4a3c2b7e102332cce81af17c4f830434abcaeee936e3bbb0628a88ce77fc"
+    },
+    {
+      "id": "vfx_cloud_light_studio_strobe",
+      "category": "light",
+      "categoryTitleEn": "Light",
+      "categoryTitleAr": "إضاءة",
+      "titleEn": "Studio Strobe",
+      "titleAr": "وميض استوديو",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Tone",
+          "labelAr": "الحرارة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Decay",
+          "labelAr": "التلاشي",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_light_studio_strobe.webp",
+      "previewSizeBytes": 37482,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_light_studio_strobe.glsl",
+      "shaderSizeBytes": 886,
+      "shaderSha256": "0b8723c6ac07c54d8e5c75394237603a48b0396eaa048c8b1d6dee66eed1c105"
+    },
+    {
+      "id": "vfx_cloud_film_16mm_grain",
+      "category": "film",
+      "categoryTitleEn": "Film",
+      "categoryTitleAr": "سينما",
+      "titleEn": "16mm Film Grain",
+      "titleAr": "تحبب فيلم 16 ملم",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Scratches",
+          "labelAr": "الخدوش",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Grain Size",
+          "labelAr": "حجم الحبيبات",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_film_16mm_grain.webp",
+      "previewSizeBytes": 44184,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_film_16mm_grain.glsl",
+      "shaderSizeBytes": 1334,
+      "shaderSha256": "a9f0e3253361e818ff754e6a542f89f71feb254bd0a4789ba333fe78e36a6584"
+    },
+    {
+      "id": "vfx_cloud_film_flicker_sepia",
+      "category": "film",
+      "categoryTitleEn": "Film",
+      "categoryTitleAr": "سينما",
+      "titleEn": "Silent Flicker",
+      "titleAr": "وميض سينما صامتة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.68
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Sepia",
+          "labelAr": "الدفء القديم",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Dust Lines",
+          "labelAr": "خطوط الغبار",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_film_flicker_sepia.webp",
+      "previewSizeBytes": 44770,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_film_flicker_sepia.glsl",
+      "shaderSizeBytes": 1216,
+      "shaderSha256": "afdf71c118d1a8c4be7a573c202b76b70d3823c2445e28f281256228fc58f545"
+    },
+    {
+      "id": "vfx_cloud_film_cinema_matte",
+      "category": "film",
+      "categoryTitleEn": "Film",
+      "categoryTitleAr": "سينما",
+      "titleEn": "Cinema Sprocket",
+      "titleAr": "شريط فيلم متحرك",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Burn Edge",
+          "labelAr": "احتراق الحواف",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Vignette",
+          "labelAr": "التظليل",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_film_cinema_matte.webp",
+      "previewSizeBytes": 23382,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_film_cinema_matte.glsl",
+      "shaderSizeBytes": 1034,
+      "shaderSha256": "81d242e51180a9ef4d1d38e6d29145e354d9e9671522b63fe9c492665b8cf6b7"
+    },
+    {
+      "id": "vfx_cloud_dist_heat_haze",
+      "category": "distortion",
+      "categoryTitleEn": "Distortion",
+      "categoryTitleAr": "تشويه",
+      "titleEn": "Heat Wave Haze",
+      "titleAr": "تموّج حراري",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Frequency",
+          "labelAr": "التردد",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Shimmer",
+          "labelAr": "اللمعان",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_dist_heat_haze.webp",
+      "previewSizeBytes": 40152,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_dist_heat_haze.glsl",
+      "shaderSizeBytes": 1002,
+      "shaderSha256": "4da8d186e4241b5438f83d60ba80fae0fcdfc58a7e89972cdea0db83976ef233"
+    },
+    {
+      "id": "vfx_cloud_dist_swirl_vortex",
+      "category": "distortion",
+      "categoryTitleEn": "Distortion",
+      "categoryTitleAr": "تشويه",
+      "titleEn": "Swirl Vortex",
+      "titleAr": "دوامة لولبية",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Radius",
+          "labelAr": "المدى",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Bias",
+          "labelAr": "الانحراف",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_dist_swirl_vortex.webp",
+      "previewSizeBytes": 44558,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_dist_swirl_vortex.glsl",
+      "shaderSizeBytes": 1010,
+      "shaderSha256": "fb8574888996bd3f8f3fda813721404c4a6c666d9a166da702fb7de8bae7967e"
+    },
+    {
+      "id": "vfx_cloud_dist_mirror_split",
+      "category": "distortion",
+      "categoryTitleEn": "Distortion",
+      "categoryTitleAr": "تشويه",
+      "titleEn": "Mirror Split",
+      "titleAr": "انعكاس مرآة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Axis Shift",
+          "labelAr": "موضع المحور",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Orientation",
+          "labelAr": "الاتجاه",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_dist_mirror_split.webp",
+      "previewSizeBytes": 40358,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_dist_mirror_split.glsl",
+      "shaderSizeBytes": 1037,
+      "shaderSha256": "67dd821ed44cc06719d69738d72182db19faa861013200eafd658dc6117f0a5f"
+    },
+    {
+      "id": "vfx_cloud_vhs_tracking_bar",
+      "category": "retro_vhs",
+      "categoryTitleEn": "Retro VHS",
+      "categoryTitleAr": "ريترو VHS",
+      "titleEn": "VHS Tracking",
+      "titleAr": "تتبع شريط VHS",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Band Width",
+          "labelAr": "عرض الشريط",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Static",
+          "labelAr": "التشويش",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_vhs_tracking_bar.webp",
+      "previewSizeBytes": 40524,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_vhs_tracking_bar.glsl",
+      "shaderSizeBytes": 1438,
+      "shaderSha256": "cd2fe335dd63ea0da53f1f43f24c2ddfa8c701231dd5708fb82be41bbd165ac3"
+    },
+    {
+      "id": "vfx_cloud_vhs_chroma_bleed",
+      "category": "retro_vhs",
+      "categoryTitleEn": "Retro VHS",
+      "categoryTitleAr": "ريترو VHS",
+      "titleEn": "Analog Bleed",
+      "titleAr": "انزياح لوني تناظري",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.72
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.4
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Bleed",
+          "labelAr": "الانزياح",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Saturation",
+          "labelAr": "التشبع",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_vhs_chroma_bleed.webp",
+      "previewSizeBytes": 4208,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_vhs_chroma_bleed.glsl",
+      "shaderSizeBytes": 1311,
+      "shaderSha256": "13849b27670d20027e89d075c5a97a3545ceae7c1d19aa1df81d7de4fd96a80c"
+    },
+    {
+      "id": "vfx_cloud_vhs_tv_interlace",
+      "category": "retro_vhs",
+      "categoryTitleEn": "Retro VHS",
+      "categoryTitleAr": "ريترو VHS",
+      "titleEn": "TV Interlace",
+      "titleAr": "خطوط تلفاز متداخلة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Line Count",
+          "labelAr": "كثافة الخطوط",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Contrast",
+          "labelAr": "الوضوح",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_vhs_tv_interlace.webp",
+      "previewSizeBytes": 45708,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_vhs_tv_interlace.glsl",
+      "shaderSizeBytes": 953,
+      "shaderSha256": "6ff94a3c1aafd4383a34106a11495255fe24ae319ff4bdf029810c61fdf7dcac"
+    },
+    {
+      "id": "vfx_cloud_vhs_90s_camcorder",
+      "category": "retro_vhs",
+      "categoryTitleEn": "Retro VHS",
+      "categoryTitleAr": "ريترو VHS",
+      "titleEn": "90s Camcorder",
+      "titleAr": "كاميرا التسعينات",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.68
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Chroma",
+          "labelAr": "انحراف اللون",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Tint",
+          "labelAr": "الطابع",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_vhs_90s_camcorder.webp",
+      "previewSizeBytes": 40864,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_vhs_90s_camcorder.glsl",
+      "shaderSizeBytes": 1299,
+      "shaderSha256": "fd4e766665076e36d3533bd2f2f67a96a26ea7615a862900466602e29a029e51"
+    },
+    {
+      "id": "vfx_cloud_vhs_tape_rewind",
+      "category": "retro_vhs",
+      "categoryTitleEn": "Retro VHS",
+      "categoryTitleAr": "ريترو VHS",
+      "titleEn": "Tape Rewind",
+      "titleAr": "إرجاع الشريط",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.78
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Tear",
+          "labelAr": "التمزق",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Noise",
+          "labelAr": "الضجيج",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_vhs_tape_rewind.webp",
+      "previewSizeBytes": 45416,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_vhs_tape_rewind.glsl",
+      "shaderSizeBytes": 1250,
+      "shaderSha256": "c1c650b4da3aedb31a5b531bd460f2c8f63e0da237152709406360bdbb4f38e1"
+    },
+    {
+      "id": "vfx_cloud_neon_disco_flash",
+      "category": "party_neon",
+      "categoryTitleEn": "Party & Neon",
+      "categoryTitleAr": "نيون وحفلات",
+      "titleEn": "Disco Flash",
+      "titleAr": "وميض ديسكو",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Glow",
+          "labelAr": "السطوع",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Beat Zoom",
+          "labelAr": "نبض الزوم",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_neon_disco_flash.webp",
+      "previewSizeBytes": 37494,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_neon_disco_flash.glsl",
+      "shaderSizeBytes": 1041,
+      "shaderSha256": "29b495496fb36ace2169489a93370dbd5e3300811003bc89d183a7ee25212759"
+    },
+    {
+      "id": "vfx_cloud_neon_cyber_border",
+      "category": "party_neon",
+      "categoryTitleEn": "Party & Neon",
+      "categoryTitleAr": "نيون وحفلات",
+      "titleEn": "Cyber Border",
+      "titleAr": "إطار نيون سايبر",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.78
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Thickness",
+          "labelAr": "السماكة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Aura",
+          "labelAr": "الهالة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_neon_cyber_border.webp",
+      "previewSizeBytes": 44158,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_neon_cyber_border.glsl",
+      "shaderSizeBytes": 1052,
+      "shaderSha256": "01f4f0761dd7a71baca8b3305628d67f1439ed3781d5f02d0cd8f65f600eb44e"
+    },
+    {
+      "id": "vfx_cloud_neon_edge_glow",
+      "category": "party_neon",
+      "categoryTitleEn": "Party & Neon",
+      "categoryTitleAr": "نيون وحفلات",
+      "titleEn": "Neon Edge Glow",
+      "titleAr": "حدود نيون متوهجة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Edge Width",
+          "labelAr": "سماكة الحواف",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Contrast",
+          "labelAr": "تعتيم الخلفية",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_neon_edge_glow.webp",
+      "previewSizeBytes": 40324,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_neon_edge_glow.glsl",
+      "shaderSizeBytes": 1424,
+      "shaderSha256": "6061c7363fd8075e9baad0775a7f7e1f9445f8d0e9da3a40326fe38d7006efc0"
+    },
+    {
+      "id": "vfx_cloud_neon_prism_sweep",
+      "category": "party_neon",
+      "categoryTitleEn": "Party & Neon",
+      "categoryTitleAr": "نيون وحفلات",
+      "titleEn": "Prism Sweep",
+      "titleAr": "طيف قوس قزح",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Band Width",
+          "labelAr": "عرض الطيف",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Refraction",
+          "labelAr": "الانكسار",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_neon_prism_sweep.webp",
+      "previewSizeBytes": 43616,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_neon_prism_sweep.glsl",
+      "shaderSizeBytes": 1200,
+      "shaderSha256": "fcbf3d08b36ef82c1b81c47d89358261dbdf577a1047ee7ef2b3f704bd39e7b3"
+    },
+    {
+      "id": "vfx_cloud_neon_laser_beams",
+      "category": "party_neon",
+      "categoryTitleEn": "Party & Neon",
+      "categoryTitleAr": "نيون وحفلات",
+      "titleEn": "Laser Beams",
+      "titleAr": "أشعة ليزر مسرحية",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.72
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Sharpness",
+          "labelAr": "حدة الأشعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Extra Beam",
+          "labelAr": "شعاع إضافي",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_neon_laser_beams.webp",
+      "previewSizeBytes": 41682,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_neon_laser_beams.glsl",
+      "shaderSizeBytes": 1331,
+      "shaderSha256": "aea6028706e9bbac8acdac4a5a89b8a16eeec8bdf1faf009e4faa9395a0afb48"
+    },
+    {
+      "id": "vfx_cloud_atmo_soft_fog",
+      "category": "atmosphere",
+      "categoryTitleEn": "Atmosphere",
+      "categoryTitleAr": "أجواء طبيعية",
+      "titleEn": "Soft Morning Fog",
+      "titleAr": "ضباب شاعري",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.65
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Height",
+          "labelAr": "الارتفاع",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Warmth",
+          "labelAr": "الدفء",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_atmo_soft_fog.webp",
+      "previewSizeBytes": 40470,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_atmo_soft_fog.glsl",
+      "shaderSizeBytes": 1098,
+      "shaderSha256": "67409c84d5187597f11221f9e33062828a1dd77faa75fdc82070a1fa9fb8839a"
+    },
+    {
+      "id": "vfx_cloud_atmo_snowfall",
+      "category": "atmosphere",
+      "categoryTitleEn": "Atmosphere",
+      "categoryTitleAr": "أجواء طبيعية",
+      "titleEn": "Sparkling Snow",
+      "titleAr": "تساقط ثلج",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.75
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Density",
+          "labelAr": "الكثافة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Wind",
+          "labelAr": "الرياح",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_atmo_snowfall.webp",
+      "previewSizeBytes": 45816,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_atmo_snowfall.glsl",
+      "shaderSizeBytes": 1657,
+      "shaderSha256": "d6e4534a7fe81a7792b43b369095490657cd57dac41955eda398bd0d00494af0"
+    },
+    {
+      "id": "vfx_cloud_atmo_lens_rain",
+      "category": "atmosphere",
+      "categoryTitleEn": "Atmosphere",
+      "categoryTitleAr": "أجواء طبيعية",
+      "titleEn": "Rain on Lens",
+      "titleAr": "قطرات مطر",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.72
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.45
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Drop Count",
+          "labelAr": "عدد القطرات",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Refraction",
+          "labelAr": "الانكسار",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_atmo_lens_rain.webp",
+      "previewSizeBytes": 44658,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_atmo_lens_rain.glsl",
+      "shaderSizeBytes": 1572,
+      "shaderSha256": "cd34d295021dd793bd48bcee2095f0ce547049709cebbd329ec22f97b41df738"
+    },
+    {
+      "id": "vfx_cloud_atmo_dust_motes",
+      "category": "atmosphere",
+      "categoryTitleEn": "Atmosphere",
+      "categoryTitleAr": "أجواء طبيعية",
+      "titleEn": "Floating Dust",
+      "titleAr": "غبار ضوئي عائم",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Density",
+          "labelAr": "الكثافة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.6
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Golden",
+          "labelAr": "الدفء",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_atmo_dust_motes.webp",
+      "previewSizeBytes": 40490,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_atmo_dust_motes.glsl",
+      "shaderSizeBytes": 1584,
+      "shaderSha256": "707481bc192ce1374297e801f64f135907b7f7e8394638456245e497bff26250"
+    },
+    {
+      "id": "vfx_cloud_atmo_sunbeam",
+      "category": "atmosphere",
+      "categoryTitleEn": "Atmosphere",
+      "categoryTitleAr": "أجواء طبيعية",
+      "titleEn": "Sunbeam Rays",
+      "titleAr": "أشعة شمس دافئة",
+      "sliders": [
+        {
+          "paramKey": "intensity",
+          "labelEn": "Intensity",
+          "labelAr": "القوة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.7
+        },
+        {
+          "paramKey": "speed",
+          "labelEn": "Speed",
+          "labelAr": "السرعة",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.35
+        },
+        {
+          "paramKey": "param3",
+          "labelEn": "Origin",
+          "labelAr": "الموضع",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.55
+        },
+        {
+          "paramKey": "param4",
+          "labelEn": "Warmth",
+          "labelAr": "الدفء",
+          "min": 0.0,
+          "max": 1.0,
+          "defaultValue": 0.5
+        }
+      ],
+      "minEngineVersion": 1,
+      "shaderContractVersion": 1,
+      "isPro": false,
+      "isFeatured": false,
+      "isNew": true,
+      "previewPath": "assets/vfx/previews/vfx_cloud_atmo_sunbeam.webp",
+      "previewSizeBytes": 35602,
+      "shaderPath": "assets/vfx/shaders/vfx_cloud_atmo_sunbeam.glsl",
+      "shaderSizeBytes": 1108,
+      "shaderSha256": "f0be625107c494d1b886949a27620089bc2a1ff71accb920492ba4d9b36aed94"
     }
   ]
 }
